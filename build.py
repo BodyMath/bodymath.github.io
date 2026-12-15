@@ -12,7 +12,7 @@ from pathlib import Path
 # CONFIG: the only part you need to edit to go live
 # =============================================================================
 CONFIG = {
-    "site_name": "FitFigures",
+    "site_name": "BodyMath",
     "tagline": "Free, fast fitness and health calculators",
     "base_url": "https://www.example.com",      # your domain, no trailing slash
     "contact_email": "hello@example.com",
@@ -340,7 +340,7 @@ def page(path, title, desc, body, schema=None, page_class=""):
 {head_extras()}{ld}</head>
 <body class="{page_class}">
 <header class="site"><div class="wrap">
-<a class="logo" href="index.html">Fit<span>Figures</span></a>
+<a class="logo" href="index.html">Body<span>Math</span></a>
 <nav class="top">{nav}<a href="index.html#all">All tools</a></nav>
 </div></header>
 <main><div class="wrap">

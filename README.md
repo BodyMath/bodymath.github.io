@@ -1,4 +1,4 @@
-# FitFigures: a passive-income fitness calculator site
+# BodyMath: a passive-income fitness calculator site
 
 A static site with 7 free calculators (BMI, calories/TDEE, macros, body fat, running pace, one-rep max, water intake). It makes money from **display ads** (Google AdSense, later Mediavine/Raptive) and **affiliate links** (Amazon Associates and others).
 
