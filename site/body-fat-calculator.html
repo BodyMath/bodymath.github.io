@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Body Fat Calculator: US Navy Tape Measure Method | FitFigures</title>
+<meta name="description" content="Estimate your body fat percentage with a tape measure using the US Navy method. Get your category plus fat mass and lean mass.">
+<link rel="canonical" href="https://www.example.com/body-fat-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Body Fat Calculator: US Navy Tape Measure Method | FitFigures">
+<meta property="og:description" content="Estimate your body fat percentage with a tape measure using the US Navy method. Get your category plus fat mass and lean mass.">
+<meta property="og:url" content="https://www.example.com/body-fat-calculator.html">
+<meta property="og:site_name" content="FitFigures">
+<meta name="theme-color" content="#0f7b6c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Body Fat Calculator", "url": "https://www.example.com/body-fat-calculator.html", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "description": "Estimate your body fat percentage with a tape measure using the US Navy method. Get your category plus fat mass and lean mass.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How accurate is the Navy body fat calculator?", "acceptedAnswer": {"@type": "Answer", "text": "For most people it is within about 3 to 4 percentage points of lab methods, and it is very good for tracking changes over time when you measure consistently."}}, {"@type": "Question", "name": "What is a healthy body fat percentage?", "acceptedAnswer": {"@type": "Answer", "text": "Roughly 10 to 20% for men and 18 to 28% for women is a common healthy range, though it varies with age."}}, {"@type": "Question", "name": "Why do women measure their hips?", "acceptedAnswer": {"@type": "Answer", "text": "Women typically store more fat around the hips and thighs, so adding the hip measurement makes the estimate more accurate."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.example.com/"}, {"@type": "ListItem", "position": 2, "name": "Body Fat Calculator", "item": "https://www.example.com/body-fat-calculator.html"}]}</script>
+</head>
+<body class="">
+<header class="site"><div class="wrap">
+<a class="logo" href="index.html">Fit<span>Figures</span></a>
+<nav class="top"><a href="bmi-calculator.html">BMI</a><a href="calorie-calculator.html">Calorie</a><a href="macro-calculator.html">Macro</a><a href="running-pace-calculator.html">Running Pace</a><a href="index.html#all">All tools</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<div class="crumbs"><a href="index.html">Home</a> › Body Fat Calculator</div>
+<h1>Body Fat Calculator</h1>
+<p class="lead">Estimate your body fat percentage using a tape measure and the US Navy formula.</p>
+
+<div class="card calc">
+<div class="units" role="group" aria-label="Units"><button type="button" data-units="metric">Metric</button><button type="button" data-units="imperial">US / Imperial</button></div>
+<form data-calc="bodyfat" novalidate>
+<div class="field"><label for="sex">Sex</label><select id="sex"><option value="male">Male</option><option value="female">Female</option></select></div><div class="field"><div class="label">Height</div><div class="m-only suffix"><input id="height_cm" type="number" min="100" max="250" step="0.1" inputmode="decimal" placeholder="175" aria-label="Height in centimeters"><em>cm</em></div><div class="i-only row"><div class="suffix"><input id="height_ft" type="number" min="3" max="8" inputmode="numeric" placeholder="5" aria-label="Height, feet"><em>ft</em></div><div class="suffix"><input id="height_in" type="number" min="0" max="11.9" step="0.1" inputmode="decimal" placeholder="9" aria-label="Height, inches"><em>in</em></div></div></div><div class="field"><div class="label">Neck</div><div class="m-only suffix"><input id="neck_cm" type="number" min="10" max="250" step="0.1" inputmode="decimal" aria-label="Neck in centimeters"><em>cm</em></div><div class="i-only suffix"><input id="neck_in" type="number" min="4" max="100" step="0.1" inputmode="decimal" aria-label="Neck in inches"><em>in</em></div><div class="hint">Just below the larynx (Adam's apple).</div></div><div class="field"><div class="label">Waist</div><div class="m-only suffix"><input id="waist_cm" type="number" min="10" max="250" step="0.1" inputmode="decimal" aria-label="Waist in centimeters"><em>cm</em></div><div class="i-only suffix"><input id="waist_in" type="number" min="4" max="100" step="0.1" inputmode="decimal" aria-label="Waist in inches"><em>in</em></div><div class="hint">Men: at the navel. Women: at the narrowest point.</div></div><div class="field female-only"><div class="label">Hips</div><div class="m-only suffix"><input id="hip_cm" type="number" min="10" max="250" step="0.1" inputmode="decimal" aria-label="Hips in centimeters"><em>cm</em></div><div class="i-only suffix"><input id="hip_in" type="number" min="4" max="100" step="0.1" inputmode="decimal" aria-label="Hips in inches"><em>in</em></div><div class="hint">At the widest point of the buttocks.</div></div><div class="field"><div class="label">Weight <span class="hint">(optional)</span></div><div class="m-only suffix"><input id="weight_kg" type="number" min="25" max="300" step="0.1" inputmode="decimal" placeholder="70" aria-label="Weight in kilograms"><em>kg</em></div><div class="i-only suffix"><input id="weight_lb" type="number" min="55" max="660" step="0.1" inputmode="decimal" placeholder="155" aria-label="Weight in pounds"><em>lb</em></div></div><button class="go" type="submit">Calculate</button>
+</form>
+<div id="result" class="result" hidden aria-live="polite"></div>
+</div>
+
+<article class="content">
+
+<h2>How the US Navy body fat method works</h2>
+<p>The US Navy developed this method to estimate body fat quickly without special equipment. It uses the ratio of your waist (and hips for women) to your neck and height, all of which correlate with body fat. Results are usually within 3 to 4 percentage points of lab methods such as DEXA.</p>
+<h2>How to measure correctly</h2>
+<ul><li>Use a flexible, non-stretch tape and keep it level and snug without squeezing the skin.</li><li>Measure in the morning, before eating, and relaxed (do not suck in).</li><li>Take each measurement two or three times and use the average.</li></ul>
+<h2>Body fat categories</h2>
+<p>Common reference ranges (American Council on Exercise): for men, essential fat 2 to 5%, athletes 6 to 13%, fitness 14 to 17%, average 18 to 24%; for women, essential fat 10 to 13%, athletes 14 to 20%, fitness 21 to 24%, average 25 to 31%.</p>
+<h2>Track the trend, not the number</h2>
+<p>Every home method has error. Measure the same way every two to four weeks and watch the direction of change. Combine it with your <a href="bmi-calculator.html">BMI</a> and how your clothes fit.</p>
+
+
+<h2>Frequently asked questions</h2>
+<details><summary>How accurate is the Navy body fat calculator?</summary><p>For most people it is within about 3 to 4 percentage points of lab methods, and it is very good for tracking changes over time when you measure consistently.</p></details><details><summary>What is a healthy body fat percentage?</summary><p>Roughly 10 to 20% for men and 18 to 28% for women is a common healthy range, though it varies with age.</p></details><details><summary>Why do women measure their hips?</summary><p>Women typically store more fat around the hips and thighs, so adding the hip measurement makes the estimate more accurate.</p></details>
+<p class="note">This calculator gives estimates for general information only and is not a substitute for advice from a doctor, dietitian or other qualified professional.</p>
+</article>
+<h2>Related calculators</h2>
+<div class="grid"><a class="tool card" href="bmi-calculator.html"><h3>BMI Calculator</h3><p>Find your body mass index and a healthy weight range for your height.</p></a><a class="tool card" href="macro-calculator.html"><h3>Macro Calculator</h3><p>Get daily protein, carb and fat targets for your goal and diet style.</p></a><a class="tool card" href="calorie-calculator.html"><h3>Calorie Calculator</h3><p>Estimate the calories you burn each day and targets for weight loss or gain.</p></a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<p><a href="index.html">Home</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms &amp; disclaimer</a><a href="contact.html">Contact</a></p>
+<p>&copy; <span id="year"></span> FitFigures. For general information only. Not medical advice.</p>
+</div></footer>
+<script src="app.js" defer></script>
+</body>
+</html>

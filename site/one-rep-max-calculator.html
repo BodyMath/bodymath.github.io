@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Rep Max Calculator (1RM) with Percentage Chart | FitFigures</title>
+<meta name="description" content="Estimate your one rep max (1RM) for bench press, squat, deadlift and more from any set of 1 to 12 reps. Includes a training percentage chart.">
+<link rel="canonical" href="https://www.example.com/one-rep-max-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="One Rep Max Calculator (1RM) with Percentage Chart | FitFigures">
+<meta property="og:description" content="Estimate your one rep max (1RM) for bench press, squat, deadlift and more from any set of 1 to 12 reps. Includes a training percentage chart.">
+<meta property="og:url" content="https://www.example.com/one-rep-max-calculator.html">
+<meta property="og:site_name" content="FitFigures">
+<meta name="theme-color" content="#0f7b6c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "One Rep Max Calculator", "url": "https://www.example.com/one-rep-max-calculator.html", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "description": "Estimate your one rep max (1RM) for bench press, squat, deadlift and more from any set of 1 to 12 reps. Includes a training percentage chart.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it safe to test my real one rep max?", "acceptedAnswer": {"@type": "Answer", "text": "It can be, with a proper warm-up and a spotter or safety bars, but most people get the information they need from an estimate."}}, {"@type": "Question", "name": "Which formula is most accurate?", "acceptedAnswer": {"@type": "Answer", "text": "Epley and Brzycki give very similar results for 2 to 10 reps. Averaging them, as this calculator does, smooths out their small differences."}}, {"@type": "Question", "name": "Does this work for every lift?", "acceptedAnswer": {"@type": "Answer", "text": "It works best for big compound lifts such as the squat, bench press and deadlift. It is less reliable for small isolation exercises."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.example.com/"}, {"@type": "ListItem", "position": 2, "name": "One Rep Max Calculator", "item": "https://www.example.com/one-rep-max-calculator.html"}]}</script>
+</head>
+<body class="">
+<header class="site"><div class="wrap">
+<a class="logo" href="index.html">Fit<span>Figures</span></a>
+<nav class="top"><a href="bmi-calculator.html">BMI</a><a href="calorie-calculator.html">Calorie</a><a href="macro-calculator.html">Macro</a><a href="running-pace-calculator.html">Running Pace</a><a href="index.html#all">All tools</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<div class="crumbs"><a href="index.html">Home</a> › One Rep Max Calculator</div>
+<h1>One Rep Max Calculator</h1>
+<p class="lead">Estimate the most weight you can lift for one rep, without testing a true max.</p>
+
+<div class="card calc">
+
+<form data-calc="onerepmax" novalidate>
+<div class="field"><label for="lift">Weight lifted</label><div class="row"><input id="lift" type="number" min="1" step="0.5" inputmode="decimal" placeholder="100"><select id="lift_unit" style="max-width:110px"><option value="kg">kg</option><option value="lb">lb</option></select></div></div><div class="field"><label for="reps">Reps completed</label><input id="reps" type="number" min="1" max="12" inputmode="numeric" placeholder="5"><div class="hint">Use a hard set of 1 to 12 reps with good form.</div></div><button class="go" type="submit">Calculate</button>
+</form>
+<div id="result" class="result" hidden aria-live="polite"></div>
+</div>
+
+<article class="content">
+
+<h2>What is a one rep max?</h2>
+<p>Your one rep max (1RM) is the heaviest weight you can lift for a single repetition with good form. Many strength programs prescribe training weights as a percentage of 1RM, so knowing it helps you train at the right intensity.</p>
+<h2>How the 1RM is estimated</h2>
+<p>Testing a true max is tiring and carries some injury risk, so this calculator estimates it from a submaximal set. It averages two well-known formulas:</p>
+<ul><li><strong>Epley:</strong> <code>1RM = weight × (1 + reps / 30)</code></li><li><strong>Brzycki:</strong> <code>1RM = weight × 36 / (37 − reps)</code></li></ul>
+<p>Estimates are most accurate with sets of 2 to 6 reps taken close to failure. Above about 10 reps, accuracy drops because muscular endurance starts to matter more than strength.</p>
+<h2>Using the percentage chart</h2>
+<p>Strength work usually happens at 80 to 90% of 1RM for 3 to 6 reps, and muscle-building work at 65 to 80% for 6 to 12 reps. To support your training with the right nutrition, see our <a href="macro-calculator.html">macro calculator</a>.</p>
+
+
+<h2>Frequently asked questions</h2>
+<details><summary>Is it safe to test my real one rep max?</summary><p>It can be, with a proper warm-up and a spotter or safety bars, but most people get the information they need from an estimate.</p></details><details><summary>Which formula is most accurate?</summary><p>Epley and Brzycki give very similar results for 2 to 10 reps. Averaging them, as this calculator does, smooths out their small differences.</p></details><details><summary>Does this work for every lift?</summary><p>It works best for big compound lifts such as the squat, bench press and deadlift. It is less reliable for small isolation exercises.</p></details>
+<p class="note">This calculator gives estimates for general information only and is not a substitute for advice from a doctor, dietitian or other qualified professional.</p>
+</article>
+<h2>Related calculators</h2>
+<div class="grid"><a class="tool card" href="macro-calculator.html"><h3>Macro Calculator</h3><p>Get daily protein, carb and fat targets for your goal and diet style.</p></a><a class="tool card" href="calorie-calculator.html"><h3>Calorie Calculator</h3><p>Estimate the calories you burn each day and targets for weight loss or gain.</p></a><a class="tool card" href="body-fat-calculator.html"><h3>Body Fat Calculator</h3><p>Estimate body fat percentage with just a tape measure.</p></a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<p><a href="index.html">Home</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms &amp; disclaimer</a><a href="contact.html">Contact</a></p>
+<p>&copy; <span id="year"></span> FitFigures. For general information only. Not medical advice.</p>
+</div></footer>
+<script src="app.js" defer></script>
+</body>
+</html>
