@@ -14,7 +14,7 @@ from pathlib import Path
 CONFIG = {
     "site_name": "BodyMath",
     "tagline": "Free, fast fitness and health calculators",
-    "base_url": "https://www.example.com",      # your domain, no trailing slash
+    "base_url": "https://kdshirk7797.github.io/bodymath",  # your domain, no trailing slash
     "contact_email": "hello@example.com",
     # Google AdSense publisher ID, e.g. "ca-pub-1234567890123456". Leave "" until approved.
     "adsense_client": "",
