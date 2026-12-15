@@ -9,7 +9,7 @@ Why this model is close to passive: people search for "TDEE calculator" or "macr
 ```
 build.py        ← edit CONFIG + AFFILIATE at the top, then run it
 static/         ← style.css, app.js (all calculator math), favicon.svg
-site/           ← generated output: this folder is what you upload
+site/           ← generated output (built automatically; not stored in git)
 ```
 
 Rebuild after any change:
@@ -18,16 +18,13 @@ Rebuild after any change:
 python3 build.py
 ```
 
-## Launch checklist (about 1 to 2 hours)
+## Hosting (already set up)
 
-1. **Buy a domain** (about $10/year) from Cloudflare Registrar, Porkbun or Namecheap. A brandable .com is best.
-2. **Edit `CONFIG`** in `build.py`: set `site_name`, `base_url` (your domain) and `contact_email`. If you rename the site, also change the logo text in `page()`. Then run `python3 build.py`.
-3. **Host it for free** on one of these:
-   - **Cloudflare Pages** (recommended): create a project, then upload the `site/` folder or connect a GitHub repo with the build command `python3 build.py` and output directory `site`.
-   - Netlify: drag and drop the `site/` folder at app.netlify.com/drop.
-   - GitHub Pages: push the `site/` contents to a repo and turn on Pages.
-4. **Connect your domain** in the host's dashboard. HTTPS is automatic.
-5. **Google Search Console**: add your domain, verify it, and submit `https://yourdomain.com/sitemap.xml`.
+The site is live at **https://bodymath.github.io**, hosted free on GitHub Pages. Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes it in 1 to 2 minutes. The `site/` folder is not stored in the repository; it is rebuilt each time.
+
+To use your own domain: buy one, set `base_url` in `build.py`, add the domain under the repository's **Settings → Pages → Custom domain**, and add the DNS records GitHub shows you. Then submit `https://yourdomain.com/sitemap.xml` in Google Search Console.
+
+See **NEXT-STEPS.md** for the current to-do list.
 
 ## Turning on revenue
 
