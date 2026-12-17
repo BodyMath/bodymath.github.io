@@ -11,6 +11,16 @@ _Last updated: December 17, 2026_
 - [x] Site live at **https://bodymath.github.io**, hosted free on GitHub Pages
 - [x] Automatic publishing: any change pushed to `main` goes live in 1 to 2 minutes (`.github/workflows/deploy.yml`)
 
+## Status: on hold (Dec 17, 2026)
+Paused until there's room in the budget for the domain (about $10 to $12 a year). The site stays live and free at https://bodymath.github.io in the meantime. Nothing expires or breaks while it waits.
+
+**Free things that can still be done while on hold:**
+- Add the site to Google Search Console at its current address and submit `https://bodymath.github.io/sitemap.xml`, so Google starts finding it. Free, and it moves over when the domain is added later.
+- Share genuinely useful tools (plate calculator, warm-up sets, RPE) in lifting communities when they answer someone's question.
+- Ask Claude for more lifting calculators. Hosting stays free no matter how many pages there are.
+
+When ready to buy: get **calcalift.com** from Porkbun (turn on free WHOIS privacy and auto-renew; skip the extras). If it has been taken by then, pick another name and check it the same way (.com free, and no fitness site or app using the name).
+
 ## To do, in order
 
 | # | Step | Who | Notes |
