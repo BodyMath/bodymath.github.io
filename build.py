@@ -12,9 +12,9 @@ from pathlib import Path
 # CONFIG: the only part you need to edit to go live
 # =============================================================================
 CONFIG = {
-    "site_name": "LiftMath",
+    "site_name": "Calc-a-Lift",
     # The logo shows the site name in two parts; the second part is drawn in the accent colour.
-    "logo": ["Lift", "Math"],
+    "logo": ["Calc-a-", "Lift"],
     "tagline": "Free calculators for lifters",
     "base_url": "https://bodymath.github.io",  # your domain, no trailing slash
     "contact_email": "hello@example.com",
