@@ -11,6 +11,9 @@
     document.querySelectorAll(".units button").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.dataset.units === u));
     });
+    document.querySelectorAll("input[data-ph-kg]").forEach(function (el) {
+      el.placeholder = u === "imperial" ? el.dataset.phLb : el.dataset.phKg;
+    });
   }
   var saved = null;
   try { saved = localStorage.getItem("units"); } catch (e) {}
@@ -262,8 +265,131 @@
         ' &middot; about ' + fmt(160934.4 / stride) + ' steps per mile</p><table><tr><th>Steps</th><th>Distance</th></tr>';
       [5000, 7500, 10000, 15000, 20000].forEach(function (s) { html += "<tr><td>" + fmt(s) + "</td><td>" + dist(s) + "</td></tr>"; });
       show(html + "</table>");
+    },
+
+    plates: function () {
+      var t = num("target"), bar = parseFloat(imp() ? val("bar_lb") : val("bar_kg"));
+      var col = imp() ? 0 : parseFloat(val("collars")) || 0;
+      if (!ok(t)) return fail("Please enter the target weight.");
+      if (t < bar + col * 2) return fail("That is less than the bar" + (col ? " and collars" : "") + " (" + fmt(bar + col * 2, 1) + " " + U() + ").");
+      var r = loadPlates(t - col * 2, bar), side = r.plates;
+      var html = '<div class="sub">Load on each side</div><div class="big">' + (side.length ? summarize(side) : "Just the bar") + '</div>' +
+        barPic(side) + '<p class="sub">Bar ' + fmt(bar, 1) + " " + U() + (col ? " + collars " + fmt(col * 2, 1) + " " + U() : "") +
+        ' + plates ' + fmt(2 * r.perSide, 2) + " " + U() + ' = <strong>' + fmt(r.total + col * 2, 2) + " " + U() + '</strong></p>';
+      if (r.rem > 0.001) html += '<p class="error">' + fmt(t, 2) + " " + U() + " can't be made exactly with standard plates. Closest below: " + fmt(r.total + col * 2, 2) + " " + U() + ".</p>";
+      show(html);
+    },
+
+    warmup: function () {
+      var w = num("work"), bar = parseFloat(imp() ? val("bar_lb") : val("bar_kg"));
+      if (!ok(w)) return fail("Please enter your working weight.");
+      if (w <= bar) return fail("Your working weight is the empty bar, so no warm-up sets are needed with weight. Do a set or two of 10 with the bar.");
+      var scheme = { standard: [[40, 5], [60, 3], [80, 2], [90, 1]], short: [[50, 5], [75, 3]], heavy: [[40, 5], [55, 3], [70, 2], [80, 1], [87, 1], [93, 1]] }[val("wu_style")];
+      var inc = imp() ? 5 : 2.5, sets = [["Empty bar", bar, 10]], last = bar;
+      scheme.forEach(function (s) {
+        if (val("wu_style") === "standard" && s[0] === 90 && w < (imp() ? 225 : 100)) return;
+        var x = Math.round(w * s[0] / 100 / inc) * inc;
+        if (x > last && x < w) { sets.push([s[0] + "%", x, s[1]]); last = x; }
+      });
+      var html = '<div class="sub">Warm-up for ' + fmt(w, 1) + " " + U() + '</div><div class="big">' + sets.length + ' warm-up sets</div>' +
+        '<table><tr><th>Set</th><th>Weight × reps</th><th>Plates per side</th></tr>';
+      sets.forEach(function (s, i) {
+        var p = loadPlates(s[1], bar).plates;
+        html += "<tr><td>" + (i + 1) + ". " + s[0] + "</td><td><strong>" + fmt(s[1], 1) + " " + U() + " × " + s[2] + "</strong></td><td>" + (p.length ? summarize(p) : "none") + "</td></tr>";
+      });
+      var pw = loadPlates(w, bar).plates;
+      html += '<tr><td>Work</td><td><strong>' + fmt(w, 1) + " " + U() + '</strong></td><td>' + (pw.length ? summarize(pw) : "none") + "</td></tr></table>";
+      show(html);
+    },
+
+    standards: function () {
+      var male = val("sex") === "male", bw = weightKg(), load = loadKg("std_load"), reps = parseInt(val("std_reps"), 10);
+      if (!ok(bw, load)) return fail("Please enter your bodyweight and the weight you lifted.");
+      var orm = reps === 1 ? load : (load * (1 + reps / 30) + load * 36 / (37 - reps)) / 2;
+      var lift = val("std_lift"), names = { squat: "squat", bench: "bench press", deadlift: "deadlift", ohp: "overhead press" };
+      var T = male ? { squat: [0.75, 1.25, 1.5, 2.25, 2.75], bench: [0.5, 0.75, 1.0, 1.5, 2.0], deadlift: [1.0, 1.5, 2.0, 2.5, 3.0], ohp: [0.4, 0.55, 0.8, 1.05, 1.35] }
+                   : { squat: [0.5, 0.75, 1.25, 1.5, 2.0], bench: [0.25, 0.5, 0.75, 1.0, 1.5], deadlift: [0.5, 1.0, 1.25, 1.75, 2.5], ohp: [0.2, 0.35, 0.5, 0.75, 1.0] };
+      var levels = ["Beginner", "Novice", "Intermediate", "Advanced", "Elite"], th = T[lift], ratio = orm / bw, lvl = -1;
+      th.forEach(function (x, i) { if (ratio >= x) lvl = i; });
+      var html = '<div class="sub">Your ' + names[lift] + (reps > 1 ? " (estimated 1RM " + wt(orm, 1) + ")" : "") + '</div><div class="big">' +
+        (lvl < 0 ? "Below beginner" : levels[lvl]) + '</div><p class="sub">' + fmt(ratio, 2) + ' × bodyweight</p>';
+      if (lvl < 4) html += '<p>Next level, <strong>' + levels[lvl + 1] + '</strong>: ' + wt(th[lvl + 1] * bw, 1) + ' (' + wt(Math.max(0, th[lvl + 1] * bw - orm), 1) + ' to go).</p>';
+      html += '<table><tr><th>Level</th><th>× bodyweight</th><th>1RM at your weight</th></tr>';
+      th.forEach(function (x, i) {
+        var b = i === lvl ? ["<strong>", " ◀ you</strong>"] : ["", ""];
+        html += "<tr><td>" + b[0] + levels[i] + b[1] + "</td><td>" + x + "×</td><td>" + wt(x * bw, 1) + "</td></tr>";
+      });
+      show(html + '</table><p class="sub">Approximate standards. Compare with your own progress first.</p>');
+    },
+
+    dots: function () {
+      var male = val("sex") === "male", bw = weightKg();
+      var total = (loadKg("pl_squat") || 0) + (loadKg("pl_bench") || 0) + (loadKg("pl_dead") || 0);
+      if (!ok(bw, total)) return fail("Please enter your bodyweight and at least one lift.");
+      var b = Math.min(Math.max(bw, 40), male ? 210 : 150);
+      var d = male ? [-307.75076, 24.0900756, -0.1918759221, 0.0007391293, -0.000001093] : [-57.96288, 13.6175032, -0.1126655495, 0.0005158568, -0.0000010706];
+      var dots = total * 500 / (d[0] + d[1] * b + d[2] * b * b + d[3] * Math.pow(b, 3) + d[4] * Math.pow(b, 4));
+      var w = male ? [-216.0475144, 16.2606339, -0.002388645, -0.00113732, 7.01863e-6, -1.291e-8] : [594.31747775582, -27.23842536447, 0.82112226871, -0.00930733913, 4.731582e-5, -9.054e-8];
+      var wb = Math.min(Math.max(bw, 40), male ? 201.9 : 154.53), den = 0;
+      w.forEach(function (c, i) { den += c * Math.pow(wb, i); });
+      var wilks = total * 500 / den;
+      var g = male ? [1199.72839, 1025.18162, 0.00921] : [610.32796, 1045.59282, 0.03048];
+      var gl = total * 100 / (g[0] - g[1] * Math.exp(-g[2] * bw));
+      show('<div class="sub">DOTS score</div><div class="big">' + fmt(dots, 1) + '</div>' +
+        '<p class="sub">Total ' + wt(total, 1) + ' at ' + wt(bw, 1) + ' bodyweight</p>' +
+        '<table><tr><th>Formula</th><th>Score</th></tr><tr><td>DOTS</td><td><strong>' + fmt(dots, 1) + '</strong></td></tr>' +
+        '<tr><td>Wilks (original)</td><td><strong>' + fmt(wilks, 1) + '</strong></td></tr>' +
+        '<tr><td>IPF GL points (classic)</td><td><strong>' + fmt(gl, 1) + '</strong></td></tr></table>');
+    },
+
+    rpe: function () {
+      var load = num("rpe_load"), reps = +val("rpe_reps"), rpe = +val("rpe_val"), tr = +val("rpe_treps"), trpe = +val("rpe_tval");
+      if (!ok(load)) return fail("Please enter the weight of your set.");
+      var e1rm = load / rpePct(reps, rpe), inc = imp() ? 5 : 2.5;
+      var target = Math.round(e1rm * rpePct(tr, trpe) / inc) * inc;
+      var html = '<div class="sub">Estimated one rep max</div><div class="big">' + fmt(e1rm, 1) + " " + U() + '</div>' +
+        '<p class="sub">' + fmt(load, 1) + " " + U() + " × " + reps + " at RPE " + rpe + " is about " + fmt(rpePct(reps, rpe) * 100, 1) + '% of your max.</p>' +
+        '<p>Next set: <strong>' + tr + " reps at RPE " + trpe + " → " + fmt(target, 1) + " " + U() + '</strong></p>' +
+        '<table><tr><th>Reps</th><th>RPE 7</th><th>RPE 8</th><th>RPE 9</th><th>RPE 10</th></tr>';
+      [1, 2, 3, 4, 5, 6, 8, 10].forEach(function (r) {
+        html += "<tr><td>" + r + "</td>" + [7, 8, 9, 10].map(function (x) { return "<td>" + fmt(Math.round(e1rm * rpePct(r, x) / inc) * inc, 1) + "</td>"; }).join("") + "</tr>";
+      });
+      show(html + '</table><p class="sub">Weights in ' + U() + ', rounded to loadable weights, based on your estimated max.</p>');
     }
   };
+
+  // ---------- lifting helpers ----------
+  function U() { return imp() ? "lb" : "kg"; }
+  function loadKg(id) { var v = num(id); return imp() ? v * 0.45359237 : v; }
+  var PLATES = {
+    kg: [[25, "#d62728", 120, 22], [20, "#1f5fbf", 120, 20], [15, "#e8c21a", 110, 16], [10, "#2e9e44", 100, 13], [5, "#f4f4f4", 72, 10], [2.5, "#222", 58, 8], [1.25, "#b5b5b5", 48, 6]],
+    lb: [[45, "#3a3f47", 120, 22], [35, "#4a505a", 108, 18], [25, "#5a616c", 94, 14], [10, "#6b737f", 72, 10], [5, "#7c8592", 58, 8], [2.5, "#8e97a4", 48, 6]]
+  };
+  function loadPlates(total, bar) {
+    var left = (total - bar) / 2, perSide = left, out = [];
+    PLATES[U()].forEach(function (p) { while (left >= p[0] - 1e-9) { out.push(p); left -= p[0]; } });
+    var used = perSide - left;
+    return { plates: out, rem: left, perSide: used, total: bar + used * 2 };
+  }
+  function summarize(ps) {
+    var c = {}, order = [];
+    ps.forEach(function (p) { if (!c[p[0]]) { c[p[0]] = 0; order.push(p[0]); } c[p[0]]++; });
+    return order.map(function (w) { return (c[w] > 1 ? c[w] + " × " : "") + w; }).join(" + ") + " " + U();
+  }
+  function barPic(ps) {
+    var h = '<div style="display:flex;align-items:center;margin:16px 0 8px;overflow-x:auto" aria-hidden="true">' +
+      '<div style="width:56px;height:12px;background:#9aa3ad;border-radius:2px"></div><div style="width:10px;height:34px;background:#7c858f;border-radius:2px"></div>';
+    ps.forEach(function (p) {
+      var dark = p[1] !== "#f4f4f4" && p[1] !== "#e8c21a" && p[1] !== "#b5b5b5";
+      h += '<div title="' + p[0] + " " + U() + '" style="flex:none;width:' + p[3] + 'px;height:' + p[2] + 'px;background:' + p[1] +
+        ';border:1px solid rgba(0,0,0,.35);border-radius:3px;margin-right:2px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-size:11px;font-weight:700;color:' +
+        (dark ? "#fff" : "#222") + '">' + (p[3] >= 10 ? p[0] : "") + "</div>";
+    });
+    return h + '<div style="flex:1;min-width:30px;height:12px;background:#9aa3ad;border-radius:0 3px 3px 0"></div></div>';
+  }
+  // RPE chart (Tuchscherer). Index = reps + (10 - RPE), in half steps from 1; beyond 11 is extrapolated.
+  var RPE_PCT = [100, 97.8, 95.5, 93.9, 92.2, 90.7, 89.2, 87.8, 86.3, 85.0, 83.7, 82.4, 81.1, 79.9, 78.6, 77.4, 76.2, 75.1, 73.9, 72.3, 70.7, 69.4, 68.0, 66.7, 65.3, 64.0, 62.6, 61.3, 59.9];
+  function rpePct(reps, rpe) { var i = Math.round((reps + 10 - rpe - 1) * 2); return RPE_PCT[Math.min(Math.max(i, 0), RPE_PCT.length - 1)] / 100; }
 
   // ---------- wire up the form on this page ----------
   var lastRun = null;

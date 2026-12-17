@@ -15,7 +15,7 @@ CONFIG = {
     "site_name": "BodyMath",
     # The logo shows the site name in two parts; the second part is drawn in the accent colour.
     "logo": ["Body", "Math"],
-    "tagline": "Free, fast fitness and health calculators",
+    "tagline": "Free calculators for lifters",
     "base_url": "https://bodymath.github.io",  # your domain, no trailing slash
     "contact_email": "hello@example.com",
     # Google AdSense publisher ID, e.g. "ca-pub-1234567890123456". Leave "" until approved.
@@ -43,6 +43,11 @@ AFFILIATE = {
     "ffmi":      [{"name": "Body-composition smart scale", "url": ""}, {"name": "Creatine monohydrate", "url": ""}],
     "steps":     [{"name": "Step counter / pedometer", "url": ""}, {"name": "Fitness tracker", "url": ""}],
     "pace":      [{"name": "GPS running watch", "url": ""}, {"name": "Running shoes", "url": ""}],
+    "plates":    [{"name": "Olympic weight plates", "url": ""}, {"name": "Barbell collars", "url": ""}],
+    "warmup":    [{"name": "Olympic barbell", "url": ""}, {"name": "Lifting shoes", "url": ""}],
+    "standards": [{"name": "Power rack", "url": ""}, {"name": "Olympic barbell", "url": ""}],
+    "dots":      [{"name": "Powerlifting belt", "url": ""}, {"name": "Knee sleeves", "url": ""}],
+    "rpe":       [{"name": "Training log notebook", "url": ""}, {"name": "Lifting straps", "url": ""}],
     "onerepmax": [{"name": "Adjustable dumbbells", "url": ""}, {"name": "Weightlifting belt", "url": ""}],
     "water":     [{"name": "Insulated water bottle", "url": ""}, {"name": "Electrolyte drink mix", "url": ""}],
 }
@@ -96,6 +101,12 @@ def select(id_, label, options, selected=None):
     return f'<div class="field"><label for="{id_}">{label}</label><select id="{id_}">{o}</select></div>'
 
 GO = '<button class="go" type="submit">Calculate</button>'
+
+def load_field(id_, label, ph_kg="", ph_lb=""):
+    """A barbell load input that is read in kg or lb, following the unit toggle."""
+    return (f'<div class="field"><label for="{id_}">{label}</label><div class="suffix">'
+            f'<input id="{id_}" type="number" min="0" step="0.25" inputmode="decimal" data-ph-kg="{ph_kg}" data-ph-lb="{ph_lb}" placeholder="{ph_kg}">'
+            '<em class="m-only">kg</em><em class="i-only">lb</em></div></div>')
 
 # ---------------------------------------------------------------- calculators
 CALCS = [
@@ -533,14 +544,164 @@ CALCS = [
     ],
     "related": ["calories-burned-calculator", "running-pace-calculator", "heart-rate-zone-calculator"],
   },
+  {
+    "slug": "plate-calculator", "key": "plates", "units": True, "cat": "strength",
+    "nav": "Plate Calculator",
+    "title": "Barbell Plate Calculator: What Plates to Load on Each Side",
+    "h1": "Barbell Plate Calculator",
+    "desc": "Enter a target weight and see exactly which plates to load on each side of the barbell, in kg or lb, with a picture of the loaded bar.",
+    "card": "See exactly which plates go on each side of the bar.",
+    "lead": "Enter the weight you want to lift and see exactly which plates to put on each side of the bar.",
+    "form": load_field("target", "Target weight", "140", "315")
+            + '<div class="field m-only"><label for="bar_kg">Barbell</label><select id="bar_kg"><option value="20" selected>20 kg (men\'s Olympic bar)</option><option value="15">15 kg (women\'s Olympic bar)</option><option value="10">10 kg (technique bar)</option><option value="25">25 kg (squat or safety bar)</option></select></div>'
+            + '<div class="field i-only"><label for="bar_lb">Barbell</label><select id="bar_lb"><option value="45" selected>45 lb (standard Olympic bar)</option><option value="35">35 lb (women\'s bar)</option><option value="55">55 lb (safety squat bar)</option><option value="25">25 lb (EZ curl bar)</option></select></div>'
+            + '<div class="field m-only"><label for="collars">Collars</label><select id="collars"><option value="0" selected>None or light clips</option><option value="2.5">Competition collars (2.5 kg each)</option></select></div>'
+            + GO,
+    "content": """
+<h2>How to use the plate calculator</h2>
+<p>Type the total weight you want on the bar, choose your barbell, and the calculator works out the plates for <strong>one side</strong>. Load the same plates on the other side. Heaviest plates go on first, closest to the middle of the bar.</p>
+<h2>Plates used</h2>
+<ul><li><strong>Kilograms:</strong> 25, 20, 15, 10, 5, 2.5 and 1.25 kg (standard competition colors: red, blue, yellow, green, white, black and silver)</li><li><strong>Pounds:</strong> 45, 35, 25, 10, 5 and 2.5 lb</li></ul>
+<p>If a weight can't be made exactly with these plates, the calculator shows the closest weight below your target and how much is left over.</p>
+<h2>Know your bar</h2>
+<p>Most gym barbells weigh 20 kg or 45 lb, but not all. Women's bars are usually 15 kg (35 lb), and specialty bars such as safety squat bars, trap bars and EZ bars vary a lot. If you're not sure, weigh it or check the end cap. Planning your session? Work out your <a href="warm-up-calculator.html">warm-up sets</a> next.</p>
+""",
+    "faq": [
+      ("How much does an Olympic barbell weigh?", "A men's Olympic barbell weighs 20 kg (about 44 lb), usually rounded to 45 lb in US gyms. A women's Olympic bar weighs 15 kg (about 33 lb, often listed as 35 lb)."),
+      ("Do I count the collars?", "In competition, yes: competition collars weigh 2.5 kg each. Light spring clips in most gyms weigh so little that you can ignore them."),
+      ("Why put the heaviest plates on first?", "Heavier plates closest to the middle keep the load balanced and make it easier to change weights between sets."),
+    ],
+    "related": ["warm-up-calculator", "one-rep-max-calculator", "rpe-calculator"],
+  },
+  {
+    "slug": "warm-up-calculator", "key": "warmup", "units": True, "cat": "strength",
+    "nav": "Warm-Up Calculator",
+    "title": "Warm-Up Set Calculator for Squat, Bench and Deadlift",
+    "h1": "Warm-Up Set Calculator",
+    "desc": "Get warm-up sets for your working weight on squat, bench press, deadlift or overhead press, with the plates to load for every set.",
+    "card": "Get warm-up sets and plates for any working weight.",
+    "lead": "Enter your working weight and get a warm-up that prepares you without tiring you out, with the plates to load for each set.",
+    "form": load_field("work", "Working set weight", "100", "225")
+            + '<div class="field m-only"><label for="bar_kg">Barbell</label><select id="bar_kg"><option value="20" selected>20 kg</option><option value="15">15 kg</option></select></div>'
+            + '<div class="field i-only"><label for="bar_lb">Barbell</label><select id="bar_lb"><option value="45" selected>45 lb</option><option value="35">35 lb</option></select></div>'
+            + select("wu_style", "Warm-up style", [("standard", "Standard (4 to 5 sets)"), ("short", "Short (3 sets, for lighter lifts)"), ("heavy", "Heavy single day (more, smaller jumps)")], "standard")
+            + GO,
+    "content": """
+<h2>Why warm up with the bar?</h2>
+<p>Warm-up sets raise your body temperature, rehearse the movement and let you check how you feel before the weight gets heavy. A good warm-up climbs steadily toward your working weight while the reps drop, so you arrive ready but not tired.</p>
+<h2>How the warm-up is built</h2>
+<p>The standard warm-up is: empty bar × 10, then about 40% × 5, 60% × 3, 80% × 2 and, for heavy weights, 90% × 1 of your working weight. Weights are rounded to loads you can make with standard plates. For light working weights, sets that would be no heavier than the bar are skipped.</p>
+<ul><li><strong>Short:</strong> for accessory lifts or light days.</li><li><strong>Heavy single day:</strong> more, smaller jumps before a max attempt or a heavy single.</li></ul>
+<h2>Tips</h2>
+<ul><li>Rest about 1 to 2 minutes between warm-up sets, and a little longer before your first working set.</li><li>Move every rep with the same technique you will use on your working sets.</li><li>Not sure what your working weight should be? Start from your <a href="one-rep-max-calculator.html">one rep max</a> or use the <a href="rpe-calculator.html">RPE calculator</a>.</li></ul>
+""",
+    "faq": [
+      ("How many warm-up sets should I do?", "Most lifters do 3 to 5 warm-up sets for a main lift. Heavier working weights need more sets with smaller jumps."),
+      ("Should I warm up for every exercise?", "Your first big lift needs a full warm-up. Later exercises that use similar muscles usually need only one or two lighter sets."),
+      ("Do warm-up sets tire you out?", "Not if the reps drop as the weight rises, as they do here. The goal is to practice the movement, not to fatigue the muscles."),
+    ],
+    "related": ["plate-calculator", "one-rep-max-calculator", "strength-standards-calculator"],
+  },
+  {
+    "slug": "strength-standards-calculator", "key": "standards", "units": True, "cat": "strength",
+    "nav": "Strength Standards Calculator",
+    "title": "Strength Standards: How Strong Am I for My Bodyweight?",
+    "h1": "Strength Standards Calculator",
+    "desc": "Compare your squat, bench press, deadlift or overhead press to strength standards for your sex and bodyweight, from beginner to elite.",
+    "card": "See if your squat, bench or deadlift is beginner, intermediate or elite.",
+    "lead": "Compare your lift to strength standards for your bodyweight and see what it takes to reach the next level.",
+    "form": sex_field()
+            + select("std_lift", "Lift", [("squat", "Squat"), ("bench", "Bench press"), ("deadlift", "Deadlift"), ("ohp", "Overhead press")], "bench")
+            + weight_field().replace("Weight", "Bodyweight", 1)
+            + load_field("std_load", "Weight lifted", "80", "185")
+            + select("std_reps", "Reps", [(str(i), str(i)) for i in range(1, 11)], "1") + GO,
+    "content": """
+<h2>How strong should I be?</h2>
+<p>Strength standards compare your best lift to your bodyweight. A 100 kg bench press is impressive for a 60 kg lifter and much more common for a 110 kg lifter, so comparing ratios is fairer than comparing raw numbers.</p>
+<p>If you enter a set of more than one rep, we first estimate your one rep max using the Epley and Brzycki formulas (the same as our <a href="one-rep-max-calculator.html">one rep max calculator</a>).</p>
+<h2>What the levels mean</h2>
+<ul><li><strong>Beginner:</strong> can perform the lift with good technique; typical in the first months of training.</li><li><strong>Novice:</strong> stronger than an untrained person; typical after several months of consistent training.</li><li><strong>Intermediate:</strong> typical after one to two years of regular training.</li><li><strong>Advanced:</strong> typical after several years of dedicated training.</li><li><strong>Elite:</strong> competitive strength athletes.</li></ul>
+<h2>Take the levels with a grain of salt</h2>
+<p>These standards are approximate bodyweight ratios commonly used by coaches, not results from a single scientific study. Real strength also depends on age, height, limb length and training history. Lighter lifters tend to lift more relative to bodyweight than heavier lifters. The most useful comparison is with your own past numbers. Powerlifters can compare across weight classes with <a href="dots-wilks-calculator.html">DOTS and Wilks scores</a>.</p>
+""",
+    "faq": [
+      ("What is a good bench press for my weight?", "For men, benching your bodyweight is a common intermediate milestone; for women, about three-quarters of bodyweight is a similar milestone."),
+      ("What is a good squat for my weight?", "A squat of about 1.5 times bodyweight for men, or 1.25 times bodyweight for women, is typical of an intermediate lifter."),
+      ("How long does it take to reach the intermediate level?", "With consistent training and good nutrition, many lifters reach intermediate standards within one to two years."),
+    ],
+    "related": ["one-rep-max-calculator", "dots-wilks-calculator", "ffmi-calculator"],
+  },
+  {
+    "slug": "dots-wilks-calculator", "key": "dots", "units": True, "cat": "strength",
+    "nav": "DOTS and Wilks Calculator",
+    "title": "DOTS, Wilks and IPF GL Calculator for Powerlifting",
+    "h1": "DOTS, Wilks and IPF GL Calculator",
+    "desc": "Calculate your powerlifting DOTS score, Wilks score and IPF GL points from your bodyweight and your squat, bench press and deadlift.",
+    "card": "Score your powerlifting total with DOTS, Wilks and IPF GL points.",
+    "lead": "Compare your powerlifting total across weight classes with DOTS, Wilks and IPF GL points.",
+    "form": sex_field()
+            + weight_field().replace("Weight", "Bodyweight", 1)
+            + load_field("pl_squat", "Squat", "", "")
+            + load_field("pl_bench", "Bench press", "", "")
+            + load_field("pl_dead", "Deadlift", "", "")
+            + '<p class="hint">Only lift one of these? Enter just that lift to score it alone.</p>' + GO,
+    "content": """
+<h2>Why use a points score?</h2>
+<p>Heavier lifters can lift more weight, so a raw total doesn't tell you who is stronger <em>for their size</em>. Points formulas adjust your total for bodyweight so lifters of any size can be compared. They are used to pick "best lifter" at powerlifting meets.</p>
+<h2>DOTS, Wilks and IPF GL</h2>
+<ul><li><strong>DOTS</strong> (2019) is the most widely used formula today, adopted by many federations because it treats lifters of every weight class fairly.</li><li><strong>Wilks</strong> (1994) was the standard for decades. Its original version is shown here; many lifters still know their Wilks score.</li><li><strong>IPF GL points</strong> (2020) are the International Powerlifting Federation's official formula. Shown here for classic (raw) full powerlifting.</li></ul>
+<p>Each formula multiplies your total in kg by a coefficient based on your bodyweight and sex. For reference, a DOTS score in the 300s is a solid score at a local meet, and world-class lifters score well over 500.</p>
+<h2>Plan your meet</h2>
+<p>Use the <a href="one-rep-max-calculator.html">one rep max calculator</a> to estimate your maxes from training, and the <a href="rpe-calculator.html">RPE calculator</a> to plan your training weights.</p>
+""",
+    "faq": [
+      ("What is a good DOTS score?", "Roughly 200 to 300 is typical of newer competitors, 300 to 400 is competitive at local meets, 400 to 500 is strong at national level, and over 500 is world class."),
+      ("What is the difference between DOTS and Wilks?", "Both adjust your total for bodyweight. DOTS is newer and was designed to fix Wilks's bias toward some weight classes, which is why many federations switched."),
+      ("Which formula does the IPF use?", "The International Powerlifting Federation has used IPF GL points since 2020 to rank lifters across weight classes."),
+    ],
+    "related": ["strength-standards-calculator", "one-rep-max-calculator", "rpe-calculator"],
+  },
+  {
+    "slug": "rpe-calculator", "key": "rpe", "units": True, "cat": "strength",
+    "nav": "RPE Calculator",
+    "title": "RPE Calculator: Estimate 1RM and Training Weights from RPE",
+    "h1": "RPE Calculator",
+    "desc": "Use RPE (rate of perceived exertion) to estimate your one rep max from any set and work out the right weight for your next sets, with a full RPE chart.",
+    "card": "Turn RPE into an estimated max and your next training weights.",
+    "lead": "Enter a set you did and how hard it felt (RPE). We estimate your max and work out the weight for your next sets.",
+    "form": '<h3 style="margin-top:0">The set you did</h3>'
+            + load_field("rpe_load", "Weight", "100", "225")
+            + '<div class="row">' + select("rpe_reps", "Reps", [(str(i), str(i)) for i in range(1, 11)], "5")
+            + select("rpe_val", "RPE", [(v, v) for v in ["10", "9.5", "9", "8.5", "8", "7.5", "7", "6.5", "6"]], "8") + '</div>'
+            + '<h3>Your next set</h3><div class="row">'
+            + select("rpe_treps", "Reps", [(str(i), str(i)) for i in range(1, 11)], "3")
+            + select("rpe_tval", "Target RPE", [(v, v) for v in ["10", "9.5", "9", "8.5", "8", "7.5", "7", "6.5", "6"]], "8") + '</div>'
+            + GO,
+    "content": """
+<h2>What is RPE?</h2>
+<p>RPE (rate of perceived exertion) rates how hard a set was by how many more reps you could have done:</p>
+<ul><li><strong>RPE 10:</strong> maximum effort; no more reps possible.</li><li><strong>RPE 9:</strong> one more rep left in the tank.</li><li><strong>RPE 8:</strong> two reps left.</li><li><strong>RPE 7:</strong> three reps left.</li><li><strong>Half points</strong> (such as 8.5) mean you could maybe have done one more.</li></ul>
+<p>Training by RPE lets your weights move with how you feel on the day, which many coaches use to manage fatigue and keep progressing.</p>
+<h2>How the calculator works</h2>
+<p>It uses the widely used RPE chart popularized by powerlifting coach Mike Tuchscherer, which links reps and RPE to a percentage of your one rep max. For example, 5 reps at RPE 8 is about 81% of your max. Your set gives an estimated max, then the chart gives the weight for your next set, rounded to a loadable weight. Values outside the main chart (very low RPE with many reps) are extended estimates.</p>
+<p>RPE takes practice. Your ratings get more accurate after a few weeks, especially near RPE 8 to 10. Load the result with the <a href="plate-calculator.html">plate calculator</a>.</p>
+""",
+    "faq": [
+      ("What RPE should I train at?", "Most strength programs use RPE 6 to 9 for most sets, saving RPE 10 for occasional tests. Beginners often do well staying around RPE 7 to 8."),
+      ("Is RPE the same as RIR?", "Closely related. RIR (reps in reserve) counts the reps left; RPE 8 equals 2 RIR, RPE 9 equals 1 RIR, and so on."),
+      ("How accurate is an estimated max from RPE?", "Quite accurate for sets of 1 to 5 reps at RPE 8 or higher. Less accurate for high reps or low RPE, where it is harder to judge how many reps you had left."),
+    ],
+    "related": ["one-rep-max-calculator", "warm-up-calculator", "plate-calculator"],
+  },
 ]
 CATEGORIES = [
-    ("body", "Body &amp; weight"),
+    ("strength", "Strength training"),
+    ("body", "Body composition"),
     ("nutrition", "Nutrition"),
-    ("training", "Training &amp; cardio"),
+    ("training", "Cardio &amp; activity"),
 ]
 DEFAULT_CAT = {"bmi": "body", "bodyfat": "body", "calories": "nutrition", "macros": "nutrition",
-               "water": "nutrition", "pace": "training", "onerepmax": "training"}
+               "water": "nutrition", "pace": "training", "onerepmax": "strength"}
 for _c in CALCS:
     _c.setdefault("cat", DEFAULT_CAT.get(_c["key"], "body"))
 BY_SLUG = {c["slug"]: c for c in CALCS}
@@ -567,8 +728,9 @@ def ad(slot):
 def page(path, title, desc, body, schema=None, page_class=""):
     url = f'{C["base_url"]}/{path}'.replace("/index.html", "/")
     ld = "".join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>\n' for s in (schema or []))
-    nav = "".join(f'<a href="{s}.html">{BY_SLUG[s]["nav"].replace(" Calculator", "")}</a>' for s in
-                  ["bmi-calculator", "calorie-calculator", "macro-calculator", "running-pace-calculator"])
+    nav = "".join(f'<a href="{s}.html">{label}</a>' for s, label in
+                  [("one-rep-max-calculator", "1RM"), ("plate-calculator", "Plates"), ("warm-up-calculator", "Warm-up"),
+                   ("strength-standards-calculator", "Standards")])
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -655,18 +817,18 @@ def home_page():
                        for c in CALCS if c["cat"] == cat)
     groups = "".join(f'<h2>{name}</h2><div class="grid">{cards(cat)}</div>' for cat, name in CATEGORIES)
     body = f"""
-<section class="hero"><h1>Free fitness &amp; health calculators</h1>
-<p class="lead">{len(CALCS)} fast, accurate and private tools. Every calculation runs in your browser, with no sign-up and no data sent anywhere.</p></section>
+<section class="hero"><h1>Free calculators for lifters</h1>
+<p class="lead">Load the bar, plan your warm-ups, estimate your max and see how strong you really are. {len(CALCS)} free tools that work in kg and lb, with no sign-up and no data sent anywhere.</p></section>
 {ad(C["adsense_slot_top"])}
 <div id="all">{groups}</div>
 <article class="content">
 <h2>Why use {escape(C['site_name'])}?</h2>
-<p>Each tool uses established, published formulas, such as Mifflin-St Jeor for calories, the US Navy method for body fat and Riegel for race predictions. Every page explains how its numbers are worked out, so you can see exactly where they come from. All tools work in metric and US units, on phone or desktop.</p>
+<p>Built for people who lift. Each tool uses established, published formulas, such as Epley and Brzycki for one rep max, DOTS and IPF GL for powerlifting scores, and Mifflin-St Jeor for calories. Every page explains how its numbers are worked out, so you can see exactly where they come from. All tools work in metric and US units, on phone or desktop.</p>
 <p class="note">These calculators provide estimates for general information only and are not medical advice.</p>
 </article>
 """
     schema = [{"@context": "https://schema.org", "@type": "WebSite", "name": C["site_name"], "url": f'{C["base_url"]}/'}]
-    return page("index.html", f'{C["site_name"]}: {C["tagline"]}', "Free fitness and health calculators: BMI, calories (TDEE), macros, protein, body fat, ideal weight, heart rate zones, running pace, one rep max and more. Metric and US units.", body, schema)
+    return page("index.html", f'{C["site_name"]}: {C["tagline"]}', "Free calculators for lifters: one rep max, plate loading, warm-up sets, strength standards, DOTS and Wilks, RPE, plus macros, protein and body fat. Works in kg and lb.", body, schema)
 
 def simple_page(slug, title, html):
     return page(f"{slug}.html", f"{title} | {C['site_name']}", f"{title} for {C['site_name']}.", f'<article class="content"><h1>{title}</h1>{html}</article>')
@@ -674,7 +836,7 @@ def simple_page(slug, title, html):
 def legal_pages():
     n, e = escape(C["site_name"]), escape(C["contact_email"])
     return {
-        "about": ("About", f"""<p>{n} offers free, easy-to-use calculators for fitness, nutrition and health. Our goal is to make reliable, research-based formulas accessible to everyone, with clear explanations of how each result is calculated.</p>
+        "about": ("About", f"""<p>{n} offers free, easy-to-use calculators for strength training, nutrition and body composition, built for people who lift. Our goal is to make reliable, research-based formulas accessible to everyone, with clear explanations of how each result is calculated.</p>
 <p>All calculations run in your browser. We don't ask for an account and we don't store what you enter.</p>
 <p>Found a bug or have an idea for a new calculator? <a href="contact.html">Get in touch</a>.</p>"""),
         "contact": ("Contact", f"""<p>Questions, corrections or partnership enquiries are welcome. Email us at <a href="mailto:{e}">{e}</a>.</p>"""),

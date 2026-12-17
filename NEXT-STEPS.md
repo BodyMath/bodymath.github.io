@@ -3,7 +3,8 @@
 _Last updated: December 17, 2026_
 
 ## Done so far
-- [x] Site built: 15 calculators in 3 groups (body & weight, nutrition, training & cardio), plus about, privacy, terms and contact pages
+- [x] Site built: 20 calculators in 4 groups (strength training, body composition, nutrition, cardio & activity), plus about, privacy, terms and contact pages
+- [x] **Focused on lifters** (Dec 17): strength tools first on the homepage and in the menu; added plate, warm-up, strength standards, DOTS/Wilks/IPF GL and RPE calculators
 - [x] Added 8 calculators (Dec 17): protein, calories burned, ideal weight, heart rate zones, waist-to-hip ratio, lean body mass, FFMI, steps to miles
 - [x] Name chosen: **BodyMath**
 - [x] GitHub account (`kdshirk7797`) and free organization (**BodyMath**) created
@@ -14,7 +15,7 @@ _Last updated: December 17, 2026_
 
 | # | Step | Who | Notes |
 |---|------|-----|-------|
-| 1 | **Choose a new name**, then buy its domain (about $10/year) | You | bodymath.com is taken and getbodymath.com is an existing site with the same kind of calculators, so the BodyMath name should change. Renaming = edit `site_name` and `logo` in `build.py`. |
+| 1 | **Choose a new lifting-focused name**, then buy its domain (about $10/year) | You | bodymath.com is taken and getbodymath.com is an existing site with the same kind of calculators, so the BodyMath name should change. Check the .com is free and that no other fitness site or app already uses the name. Renaming = edit `site_name` and `logo` in `build.py`. |
 | 2 | Connect the domain to the site | Claude | Update `base_url` in `build.py`, add a CNAME file, and set the domain's DNS records |
 | 3 | Set a real contact email | You decide, Claude sets it | `contact_email` in `build.py` is still `hello@example.com` |
 | 4 | Add the site to Google Search Console and submit `sitemap.xml` | You, with Claude's help | Free; this is how Google finds the site |
@@ -23,9 +24,9 @@ _Last updated: December 17, 2026_
 | 7 | Paste the AdSense ID into `CONFIG["adsense_client"]` | Claude | This also creates `ads.txt` automatically |
 | 8 | Join Amazon Associates once there are visitors | You | You must make 3 sales within 180 days or the account is closed, so don't join too early |
 | 9 | Paste affiliate links into `AFFILIATE` in `build.py` | Claude | Products without a link stay hidden |
-| 10 | Early traffic: Pinterest pins, helpful Reddit and forum answers | You | Be genuinely helpful, not spammy |
+| 10 | Early traffic: lifting communities (Reddit's strength and powerlifting forums, lifting Discords), Pinterest | You | Be genuinely helpful, not spammy |
 | 11 | Move to a premium ad network once traffic is steady | You | Journey by Mediavine or Raptive pay several times more than AdSense. Check their current traffic minimums. |
-| 12 | Keep adding a few calculators a month | Claude, on request | Each new tool is a new page that can rank on Google |
+| 12 | Keep adding a few lifting tools a month | Claude, on request | Ideas: attempt selection for meets, percentage-based program builder, 1RM charts per lift (e.g. "bench press 1RM chart"), bodyweight-class strength tables, bar speed/velocity, meet weight-class converter, Olympic lifting (Sinclair) |
 
 ## How the money works
 - **Ads** (main income): about $5 to $15 per 1,000 page views on AdSense, and $20 to $40 on premium networks.
