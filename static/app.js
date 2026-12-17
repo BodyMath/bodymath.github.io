@@ -150,6 +150,118 @@
         (imp() ? fmt(oz) + " fl oz" : fmt(ml / 1000, 1) + " liters") + '</div>' +
         '<p class="sub">' + (imp() ? fmt(ml / 1000, 1) + " liters" : fmt(oz) + " fl oz") + ' &middot; about ' + fmt(ml / 240) + ' cups (8 oz / 240 ml)</p>' +
         '<p class="sub">This includes water from food, which usually covers about 20% of your needs.</p>');
+    },
+
+    protein: function () {
+      var kg = weightKg();
+      if (!ok(kg)) return fail("Please enter your weight.");
+      var r = { sedentary: [0.8, 1.0], active: [1.2, 1.6], muscle: [1.6, 2.2], fatloss: [1.8, 2.4], older: [1.0, 1.2] }[val("ptype")];
+      var lo = kg * r[0], hi = kg * r[1], meals = parseInt(val("meals"), 10) || 4;
+      show('<div class="sub">Daily protein target</div><div class="big">' + fmt(lo) + " to " + fmt(hi) + ' g</div>' +
+        '<p class="sub">' + r[0] + " to " + r[1] + ' g per kg of body weight (' + fmt(r[0] / 2.2046, 2) + " to " + fmt(r[1] / 2.2046, 2) + ' g per lb)</p>' +
+        '<p>About <strong>' + fmt(lo / meals) + " to " + fmt(hi / meals) + ' g per meal</strong> across ' + meals + ' meals.</p>' +
+        '<table><tr><th>Food</th><th>Protein</th></tr><tr><td>Chicken breast, cooked, 100 g (3.5 oz)</td><td>31 g</td></tr>' +
+        '<tr><td>Greek yogurt, 170 g (6 oz)</td><td>17 g</td></tr><tr><td>Lentils, cooked, 1 cup</td><td>18 g</td></tr>' +
+        '<tr><td>Firm tofu, 100 g (3.5 oz)</td><td>15 g</td></tr><tr><td>Egg, 1 large</td><td>6 g</td></tr><tr><td>Whey protein, 1 scoop</td><td>20 to 25 g</td></tr></table>');
+    },
+
+    burned: function () {
+      var kg = weightKg(), mins = num("minutes"), met = parseFloat(val("activity_met"));
+      if (!ok(kg, mins)) return fail("Please enter your weight and the duration.");
+      var perMin = met * 3.5 * kg / 200, sel = $("activity_met");
+      var html = '<div class="sub">Calories burned</div><div class="big">' + fmt(perMin * mins) + ' kcal</div>' +
+        '<p class="sub">' + sel.options[sel.selectedIndex].text + ' &middot; about ' + fmt(perMin * 60) + ' kcal per hour &middot; MET value ' + met + '</p>' +
+        '<table><tr><th>Duration</th><th>Calories</th></tr>';
+      [15, 30, 45, 60, 90].forEach(function (m) { html += "<tr><td>" + m + " min</td><td>" + fmt(perMin * m) + " kcal</td></tr>"; });
+      show(html + "</table>");
+    },
+
+    idealweight: function () {
+      var cm = heightCm(), male = val("sex") === "male";
+      if (!ok(cm)) return fail("Please enter your height.");
+      var x = Math.max(0, cm / 2.54 - 60);
+      var f = [["Devine", 50, 2.3, 45.5, 2.3], ["Robinson", 52, 1.9, 49, 1.7], ["Miller", 56.2, 1.41, 53.1, 1.36], ["Hamwi", 48, 2.7, 45.5, 2.2]];
+      var res = f.map(function (r) { return [r[0], male ? r[1] + r[2] * x : r[3] + r[4] * x]; });
+      var avg = res.reduce(function (s, r) { return s + r[1]; }, 0) / res.length, m = cm / 100;
+      var html = '<div class="sub">Ideal weight (average of 4 formulas)</div><div class="big">' + wt(avg) + '</div>' +
+        '<p class="sub">Healthy BMI range for your height: ' + wt(18.5 * m * m) + ' to ' + wt(24.9 * m * m) + '</p>' +
+        '<table><tr><th>Formula</th><th>Ideal weight</th></tr>';
+      res.forEach(function (r) { html += "<tr><td>" + r[0] + "</td><td><strong>" + wt(r[1]) + "</strong></td></tr>"; });
+      html += "</table>";
+      if (cm < 152.4) html += '<p class="sub">These formulas were designed for people 5 ft (152 cm) or taller, so the BMI range is a better guide for you.</p>';
+      show(html);
+    },
+
+    hrzones: function () {
+      var age = num("age"), rhr = num("rhr");
+      if (!ok(age)) return fail("Please enter your age.");
+      var max = 208 - 0.7 * age, k = rhr > 0 && rhr < max - 20;
+      var bpm = function (p) { return Math.round(k ? rhr + (max - rhr) * p / 100 : max * p / 100); };
+      var z = [["1", "Very light", "Warm-up and recovery", 50, 60], ["2", "Light", "Endurance base", 60, 70], ["3", "Moderate", "Aerobic fitness", 70, 80],
+               ["4", "Hard", "Threshold and speed", 80, 90], ["5", "Maximum", "Short all-out efforts", 90, 100]];
+      var html = '<div class="sub">Estimated maximum heart rate</div><div class="big">' + Math.round(max) + ' bpm</div>' +
+        '<p class="sub">Tanaka formula. The older 220 − age rule gives ' + Math.round(220 - age) + ' bpm. Zones use the ' +
+        (k ? "Karvonen method with your resting heart rate of " + Math.round(rhr) + " bpm." : "percentage of max heart rate method. Add your resting heart rate for more personal zones.") + '</p>' +
+        '<table><tr><th>Zone</th><th>Heart rate</th><th>Use it for</th></tr>';
+      z.forEach(function (r) { html += "<tr><td><strong>Zone " + r[0] + "</strong> " + r[1] + "<br><span class=\"sub\">" + r[3] + " to " + r[4] + "%</span></td><td><strong>" + bpm(r[3]) + " to " + bpm(r[4]) + "</strong> bpm</td><td>" + r[2] + "</td></tr>"; });
+      show(html + "</table>");
+    },
+
+    whr: function () {
+      var male = val("sex") === "male", w = lenCm("waist"), h = lenCm("hip");
+      if (!ok(w, h)) return fail("Please enter your waist and hip measurements.");
+      var r = w / h, t = male ? [0.95, 1.0] : [0.80, 0.85];
+      var cat = r <= t[0] ? "Low health risk" : r <= t[1] ? "Moderate health risk" : "High health risk";
+      show('<div class="sub">Your waist-to-hip ratio</div><div class="big">' + fmt(r, 2) + '</div><p><strong>' + cat + '</strong></p>' +
+        '<table><tr><th>Ratio (' + (male ? "men" : "women") + ')</th><th>Health risk</th></tr>' +
+        '<tr><td>' + fmt(t[0], 2) + ' or below</td><td>Low</td></tr><tr><td>' + fmt(t[0] + 0.01, 2) + ' to ' + fmt(t[1], 2) + '</td><td>Moderate</td></tr>' +
+        '<tr><td>Above ' + fmt(t[1], 2) + '</td><td>High</td></tr></table>');
+    },
+
+    lbm: function () {
+      var male = val("sex") === "male", cm = heightCm(), kg = weightKg(), bf = num("bf");
+      if (!ok(cm, kg)) return fail("Please enter your height and weight.");
+      var boer = male ? 0.407 * kg + 0.267 * cm - 19.2 : 0.252 * kg + 0.473 * cm - 48.3;
+      var james = male ? 1.1 * kg - 128 * Math.pow(kg / cm, 2) : 1.07 * kg - 148 * Math.pow(kg / cm, 2);
+      var hume = male ? 0.3281 * kg + 0.33929 * cm - 29.5336 : 0.29569 * kg + 0.41813 * cm - 43.2933;
+      var useBf = bf > 0 && bf < 70, main = useBf ? kg * (1 - bf / 100) : boer;
+      var pct = function (v) { return fmt(v / kg * 100) + "%"; };
+      var html = '<div class="sub">Estimated lean body mass</div><div class="big">' + wt(main) + '</div>' +
+        '<p class="sub">' + (useBf ? "Based on your body fat of " + fmt(bf, 1) + "%." : "Boer formula, usually the most accurate without a body fat measurement.") +
+        ' That is ' + pct(main) + ' of your body weight; fat mass is about ' + wt(kg - main) + '.</p>' +
+        '<table><tr><th>Method</th><th>Lean body mass</th><th>% of weight</th></tr>';
+      if (useBf) html += "<tr><td>From body fat %</td><td><strong>" + wt(main) + "</strong></td><td>" + pct(main) + "</td></tr>";
+      [["Boer", boer], ["James", james], ["Hume", hume]].forEach(function (r) {
+        html += "<tr><td>" + r[0] + "</td><td><strong>" + wt(r[1]) + "</strong></td><td>" + pct(r[1]) + "</td></tr>";
+      });
+      show(html + "</table>");
+    },
+
+    ffmi: function () {
+      var male = val("sex") === "male", cm = heightCm(), kg = weightKg(), bf = num("bf");
+      if (!ok(cm, kg, bf)) return fail("Please enter your height, weight and body fat percentage.");
+      if (bf >= 70) return fail("Please check your body fat percentage.");
+      var m = cm / 100, ffm = kg * (1 - bf / 100), ffmi = ffm / (m * m), adj = ffmi + 6.1 * (1.8 - m);
+      var cats = male ? [[18, "Below average"], [20, "Average"], [22, "Above average"], [23, "Excellent"], [26, "Superior"], [99, "Exceptional: rare without performance-enhancing drugs"]]
+                      : [[14, "Below average"], [16, "Average"], [17, "Above average"], [18, "Excellent"], [21, "Superior"], [99, "Exceptional"]];
+      var cat = cats.filter(function (c) { return adj < c[0]; })[0][1];
+      show('<div class="sub">Your FFMI</div><div class="big">' + fmt(ffmi, 1) + '</div>' +
+        '<p><strong>' + cat + '</strong> &middot; height-adjusted FFMI ' + fmt(adj, 1) + '</p>' +
+        '<p class="sub">Fat-free mass: ' + wt(ffm) + ' &middot; Fat mass: ' + wt(kg - ffm) + '</p>');
+    },
+
+    steps: function () {
+      var steps = num("steps"), cm = heightCm(), own = lenCm("stride");
+      if (!ok(steps)) return fail("Please enter your number of steps.");
+      var stride = own > 0 ? own : (ok(cm) ? cm * (val("sex") === "male" ? 0.415 : 0.413) : NaN);
+      if (!ok(stride)) return fail("Please enter your height or your stride length.");
+      var dist = function (s) { var km = s * stride / 100000; return imp() ? fmt(km / 1.609344, 2) + " mi" : fmt(km, 2) + " km"; };
+      var html = '<div class="sub">Distance</div><div class="big">' + dist(steps) + '</div>' +
+        '<p class="sub">' + (imp() ? fmt(steps * stride / 100000, 2) + " km" : fmt(steps * stride / 160934.4, 2) + " miles") +
+        ' &middot; stride ' + (imp() ? fmt(stride / 2.54, 1) + " in" : fmt(stride, 1) + " cm") + (own > 0 ? "" : " (estimated from height)") +
+        ' &middot; about ' + fmt(160934.4 / stride) + ' steps per mile</p><table><tr><th>Steps</th><th>Distance</th></tr>';
+      [5000, 7500, 10000, 15000, 20000].forEach(function (s) { html += "<tr><td>" + fmt(s) + "</td><td>" + dist(s) + "</td></tr>"; });
+      show(html + "</table>");
     }
   };
 

@@ -13,6 +13,8 @@ from pathlib import Path
 # =============================================================================
 CONFIG = {
     "site_name": "BodyMath",
+    # The logo shows the site name in two parts; the second part is drawn in the accent colour.
+    "logo": ["Body", "Math"],
     "tagline": "Free, fast fitness and health calculators",
     "base_url": "https://bodymath.github.io",  # your domain, no trailing slash
     "contact_email": "hello@example.com",
@@ -32,6 +34,14 @@ AFFILIATE = {
     "calories":  [{"name": "Digital kitchen food scale", "url": ""}, {"name": "Meal-prep containers", "url": ""}],
     "macros":    [{"name": "Whey protein powder", "url": ""}, {"name": "Digital kitchen food scale", "url": ""}],
     "bodyfat":   [{"name": "Body tape measure", "url": ""}, {"name": "Skinfold caliper", "url": ""}],
+    "protein":   [{"name": "Whey protein powder", "url": ""}, {"name": "Plant-based protein powder", "url": ""}],
+    "burned":    [{"name": "Fitness tracker", "url": ""}, {"name": "Heart rate monitor chest strap", "url": ""}],
+    "idealweight": [{"name": "Digital bathroom scale", "url": ""}, {"name": "Body-composition smart scale", "url": ""}],
+    "hrzones":   [{"name": "Heart rate monitor chest strap", "url": ""}, {"name": "GPS sports watch", "url": ""}],
+    "whr":       [{"name": "Body tape measure", "url": ""}, {"name": "Body-composition smart scale", "url": ""}],
+    "lbm":       [{"name": "Body-composition smart scale", "url": ""}, {"name": "Skinfold caliper", "url": ""}],
+    "ffmi":      [{"name": "Body-composition smart scale", "url": ""}, {"name": "Creatine monohydrate", "url": ""}],
+    "steps":     [{"name": "Step counter / pedometer", "url": ""}, {"name": "Fitness tracker", "url": ""}],
     "pace":      [{"name": "GPS running watch", "url": ""}, {"name": "Running shoes", "url": ""}],
     "onerepmax": [{"name": "Adjustable dumbbells", "url": ""}, {"name": "Weightlifting belt", "url": ""}],
     "water":     [{"name": "Insulated water bottle", "url": ""}, {"name": "Electrolyte drink mix", "url": ""}],
@@ -294,7 +304,245 @@ CALCS = [
     ],
     "related": ["calorie-calculator", "running-pace-calculator", "bmi-calculator"],
   },
+  {
+    "slug": "protein-calculator", "key": "protein", "units": True, "cat": "nutrition",
+    "nav": "Protein Calculator",
+    "title": "Protein Calculator: How Much Protein Do I Need Per Day?",
+    "h1": "Protein Calculator",
+    "desc": "Find out how much protein you need per day for your goal: general health, building muscle, losing fat or healthy aging. Results in grams per day and per meal.",
+    "card": "Find your daily protein target in grams, and how much to eat per meal.",
+    "lead": "Find out how many grams of protein to eat each day for your goal, and how to split it across your meals.",
+    "form": weight_field()
+            + select("ptype", "Goal", [("sedentary", "General health, not very active"), ("active", "Active or endurance training"),
+                                       ("muscle", "Building muscle"), ("fatloss", "Losing fat, keeping muscle"), ("older", "Healthy aging (65+)")], "muscle")
+            + select("meals", "Meals per day", [("3", "3"), ("4", "4"), ("5", "5"), ("6", "6")], "4") + GO,
+    "content": """
+<h2>How much protein do you need?</h2>
+<p>The official minimum (the RDA) is <strong>0.8 g of protein per kg of body weight</strong> per day, about 0.36 g per lb. That is enough to prevent deficiency in inactive adults, but research shows that active people, people building muscle and older adults do better with more.</p>
+<ul><li><strong>Active or endurance training:</strong> 1.2 to 1.6 g/kg</li><li><strong>Building muscle:</strong> 1.6 to 2.2 g/kg</li><li><strong>Losing fat while keeping muscle:</strong> 1.8 to 2.4 g/kg, because a calorie deficit raises protein needs</li><li><strong>Adults over 65:</strong> 1.0 to 1.2 g/kg to slow age-related muscle loss</li></ul>
+<h2>Spread it across the day</h2>
+<p>Your body uses protein best when it comes in several meals of roughly 20 to 40 g each, rather than one large serving. The calculator divides your target across the number of meals you choose.</p>
+<h2>Good protein sources</h2>
+<p>Lean meat, fish, eggs, Greek yogurt, cottage cheese, tofu, tempeh, lentils and beans are all good options. Protein powder is a convenient way to fill gaps. To fit protein into your full diet, use the <a href="macro-calculator.html">macro calculator</a>.</p>
+<p>People with kidney disease are often advised to limit protein. Check with your doctor if that applies to you.</p>
+""",
+    "faq": [
+      ("How much protein do I need to build muscle?", "Most research supports 1.6 to 2.2 g of protein per kg of body weight per day (about 0.7 to 1 g per lb) when combined with strength training."),
+      ("Is too much protein bad for you?", "For healthy adults, intakes up to about 2.5 g per kg per day appear safe. People with kidney disease should follow their doctor's advice."),
+      ("Should I use my current weight or goal weight?", "Use your current weight unless you have a lot of weight to lose. In that case, using your goal weight gives a more realistic target."),
+    ],
+    "related": ["macro-calculator", "calorie-calculator", "lean-body-mass-calculator"],
+  },
+  {
+    "slug": "calories-burned-calculator", "key": "burned", "units": True, "cat": "training",
+    "nav": "Calories Burned Calculator",
+    "title": "Calories Burned Calculator for Walking, Running, Cycling and More",
+    "h1": "Calories Burned Calculator",
+    "desc": "Estimate how many calories you burn walking, running, cycling, swimming, lifting weights and 20+ other activities, based on your weight and workout time.",
+    "card": "See how many calories you burn in 28 different activities.",
+    "lead": "Estimate the calories you burn during exercise and everyday activities, based on your weight and how long you do it.",
+    "form": weight_field()
+            + select("activity_met", "Activity", [
+                ("2.8", "Walking, slow (2 mph / 3.2 km/h)"), ("3.5", "Walking, moderate (3 mph / 4.8 km/h)"), ("4.3", "Walking, brisk (3.5 mph / 5.6 km/h)"),
+                ("6.0", "Hiking"), ("8.3", "Running, 5 mph (12:00 per mile)"), ("9.8", "Running, 6 mph (10:00 per mile)"),
+                ("11.0", "Running, 7 mph (8:34 per mile)"), ("11.8", "Running, 8 mph (7:30 per mile)"),
+                ("4.0", "Cycling, leisurely (under 10 mph)"), ("8.0", "Cycling, moderate (12 to 14 mph)"), ("10.0", "Cycling, fast (14 to 16 mph)"),
+                ("6.8", "Stationary bike, moderate"), ("6.0", "Swimming, leisurely"), ("9.8", "Swimming laps, vigorous"),
+                ("5.0", "Elliptical trainer, moderate"), ("7.0", "Rowing machine, moderate"), ("11.8", "Jumping rope"),
+                ("3.5", "Weight training, moderate"), ("6.0", "Weight training, vigorous"), ("8.0", "Circuit training or HIIT"),
+                ("2.5", "Yoga"), ("3.0", "Pilates"), ("7.3", "Aerobics or dance class"), ("8.0", "Basketball game"),
+                ("7.0", "Soccer, casual"), ("8.0", "Tennis, singles"), ("3.8", "Gardening"), ("3.3", "House cleaning")], "4.3")
+            + '<div class="field"><label for="minutes">Duration</label><div class="suffix"><input id="minutes" type="number" min="1" max="600" inputmode="numeric" placeholder="30"><em>min</em></div></div>'
+            + GO,
+    "content": """
+<h2>How calories burned are calculated</h2>
+<p>This calculator uses <strong>MET values</strong> (metabolic equivalents) from the Compendium of Physical Activities, a research database used by exercise scientists. One MET is the energy you use sitting quietly. An activity with a MET of 8 burns about eight times as much.</p>
+<p>The formula is <code>calories = MET × 3.5 × weight in kg ÷ 200 × minutes</code>. A 70 kg (154 lb) person walking briskly (4.3 METs) for 30 minutes burns about 158 calories.</p>
+<h2>Why your number may differ</h2>
+<ul><li>Fitness level, body composition and technique all change how much energy an activity takes.</li><li>Intensity matters more than the activity name: an easy swim and a hard swim are very different.</li><li>The result is gross calories. It includes the roughly 1 MET you would have burned anyway at rest.</li></ul>
+<h2>Using this for weight loss</h2>
+<p>Exercise helps, but it is easy to overestimate. Many people find it simpler to set their food intake with the <a href="calorie-calculator.html">calorie calculator</a> and treat exercise as a bonus rather than "earning" extra food.</p>
+""",
+    "faq": [
+      ("Does walking or running burn more calories?", "Per minute, running burns roughly twice as much. Per mile, the difference is smaller, because walking a mile takes much longer."),
+      ("How accurate are fitness tracker calorie counts?", "Studies find wrist trackers are often off by 20 to 40% for calories burned. Treat any number, including this one, as an estimate."),
+      ("Do heavier people burn more calories?", "Yes. Moving a heavier body takes more energy, so calories burned rise in proportion to body weight."),
+    ],
+    "related": ["calorie-calculator", "steps-to-miles-calculator", "heart-rate-zone-calculator"],
+  },
+  {
+    "slug": "ideal-weight-calculator", "key": "idealweight", "units": True, "cat": "body",
+    "nav": "Ideal Weight Calculator",
+    "title": "Ideal Weight Calculator: Healthy Weight for Your Height",
+    "h1": "Ideal Weight Calculator",
+    "desc": "Find your ideal body weight for your height and sex using the Devine, Robinson, Miller and Hamwi formulas, plus your healthy BMI weight range.",
+    "card": "See your ideal weight by four formulas, plus a healthy weight range.",
+    "lead": "Estimate a healthy target weight for your height using four well-known formulas and the healthy BMI range.",
+    "form": sex_field() + height_field() + GO,
+    "content": """
+<h2>How ideal weight is calculated</h2>
+<p>Ideal body weight (IBW) formulas were developed mainly to calculate medication doses, and they are still widely used as a reference point. Each starts with a base weight for a height of 5 feet (152.4 cm) and adds a fixed amount for every inch above that:</p>
+<ul><li><strong>Devine (1974):</strong> men 50 kg + 2.3 kg per inch; women 45.5 kg + 2.3 kg per inch</li><li><strong>Robinson (1983):</strong> men 52 kg + 1.9 kg per inch; women 49 kg + 1.7 kg per inch</li><li><strong>Miller (1983):</strong> men 56.2 kg + 1.41 kg per inch; women 53.1 kg + 1.36 kg per inch</li><li><strong>Hamwi (1964):</strong> men 48 kg + 2.7 kg per inch; women 45.5 kg + 2.2 kg per inch</li></ul>
+<h2>Think in ranges, not a single number</h2>
+<p>No formula knows your frame size, muscle mass or age. The <strong>healthy BMI range</strong> (BMI 18.5 to 24.9) shown with your result is a broader and more useful target. Athletes and people with a lot of muscle may sit above all of these numbers and still be lean; check with the <a href="body-fat-calculator.html">body fat calculator</a>.</p>
+""",
+    "faq": [
+      ("Which ideal weight formula is most accurate?", "None is clearly best. They give similar results for average heights and differ more for very short or tall people, which is why we show all four and their average."),
+      ("Does ideal weight depend on age?", "The formulas ignore age. Some research suggests a slightly higher BMI may be healthier for adults over 65."),
+      ("Why is my ideal weight lower than I expected?", "These formulas date from the 1960s to 1980s and do not account for muscle. If you strength train, your healthy weight may be higher."),
+    ],
+    "related": ["bmi-calculator", "body-fat-calculator", "calorie-calculator"],
+  },
+  {
+    "slug": "heart-rate-zone-calculator", "key": "hrzones", "units": False, "cat": "training",
+    "nav": "Heart Rate Zone Calculator",
+    "title": "Heart Rate Zone Calculator: Your 5 Training Zones",
+    "h1": "Heart Rate Zone Calculator",
+    "desc": "Calculate your maximum heart rate and your five heart rate training zones from your age, with optional resting heart rate for the more accurate Karvonen method.",
+    "card": "Get your max heart rate and five training zones in beats per minute.",
+    "lead": "Find your maximum heart rate and the five training zones that help you run, ride and train at the right effort.",
+    "form": age_field()
+            + '<div class="field"><label for="rhr">Resting heart rate <span class="hint">(optional)</span></label><div class="suffix"><input id="rhr" type="number" min="30" max="120" inputmode="numeric" placeholder="60"><em>bpm</em></div>'
+              '<div class="hint">Count your pulse for 60 seconds right after waking up.</div></div>' + GO,
+    "content": """
+<h2>How your heart rate zones are calculated</h2>
+<p>First we estimate your <strong>maximum heart rate</strong> with the Tanaka formula, <code>208 − 0.7 × age</code>, which research has found to be more accurate than the older <code>220 − age</code> rule, especially for people over 40.</p>
+<p>If you enter your resting heart rate, we use the <strong>Karvonen method</strong>, which bases the zones on your heart rate reserve (max minus resting). It adjusts for your fitness, because fitter people usually have a lower resting heart rate.</p>
+<h2>What each zone is for</h2>
+<ul><li><strong>Zone 1 (50 to 60%):</strong> very easy. Warm-ups, cool-downs and recovery.</li><li><strong>Zone 2 (60 to 70%):</strong> easy, conversational pace. Builds your aerobic base and endurance; most training should be here.</li><li><strong>Zone 3 (70 to 80%):</strong> moderate. Improves aerobic fitness.</li><li><strong>Zone 4 (80 to 90%):</strong> hard. Raises your lactate threshold and race pace.</li><li><strong>Zone 5 (90 to 100%):</strong> all-out efforts of a few minutes or less.</li></ul>
+<p>Many coaches recommend spending about 80% of training time in zones 1 and 2. For runners, pair this with the <a href="running-pace-calculator.html">running pace calculator</a>.</p>
+<p>Age-based formulas can be off by 10 or more beats per minute for an individual. Some medications, such as beta blockers, also lower heart rate. Ask your doctor before starting hard exercise if you have a heart condition.</p>
+""",
+    "faq": [
+      ("What is a good resting heart rate?", "For most adults, 60 to 100 beats per minute is normal. Well-trained athletes often have resting rates in the 40s or 50s."),
+      ("What is zone 2 training?", "Zone 2 is easy aerobic exercise, at roughly 60 to 70% of your maximum heart rate, where you can still hold a conversation. It builds endurance with little fatigue."),
+      ("How can I find my true max heart rate?", "The most accurate way is a supervised exercise test. Formulas give a reasonable estimate for most healthy people."),
+    ],
+    "related": ["running-pace-calculator", "calories-burned-calculator", "calorie-calculator"],
+  },
+  {
+    "slug": "waist-to-hip-ratio-calculator", "key": "whr", "units": True, "cat": "body",
+    "nav": "Waist-to-Hip Ratio Calculator",
+    "title": "Waist-to-Hip Ratio Calculator and Health Risk Chart",
+    "h1": "Waist-to-Hip Ratio Calculator",
+    "desc": "Calculate your waist-to-hip ratio (WHR) and see what it means for your health risk, with charts for men and women based on WHO guidance.",
+    "card": "Check your waist-to-hip ratio and what it says about health risk.",
+    "lead": "Measure your waist and hips to find your waist-to-hip ratio, a simple indicator of where your body stores fat.",
+    "form": sex_field()
+            + length_field("waist", "Waist", "At the narrowest point, or just above the navel.")
+            + length_field("hip", "Hips", "At the widest point of the buttocks.") + GO,
+    "content": """
+<h2>What is waist-to-hip ratio?</h2>
+<p>Waist-to-hip ratio (WHR) is your waist measurement divided by your hip measurement. It shows how much fat you carry around your middle. Fat stored around the organs in the abdomen is linked to a higher risk of heart disease, type 2 diabetes and stroke than fat stored on the hips and thighs.</p>
+<h2>Waist-to-hip ratio chart</h2>
+<ul><li><strong>Men:</strong> 0.95 or below is low risk, 0.96 to 1.0 is moderate, above 1.0 is high.</li><li><strong>Women:</strong> 0.80 or below is low risk, 0.81 to 0.85 is moderate, above 0.85 is high.</li></ul>
+<p>The World Health Organization uses 0.90 for men and 0.85 for women as cutoffs for substantially increased risk of metabolic problems.</p>
+<h2>How to measure</h2>
+<ul><li>Stand up straight and breathe out normally.</li><li>Measure your waist at its narrowest point, or just above your belly button if there is no obvious narrowing.</li><li>Measure your hips around the widest part of your buttocks.</li><li>Keep the tape level and snug, without pressing into the skin.</li></ul>
+<p>WHR works well alongside <a href="bmi-calculator.html">BMI</a>, because two people with the same BMI can store fat very differently.</p>
+""",
+    "faq": [
+      ("What is a healthy waist-to-hip ratio?", "For men, 0.90 or below; for women, 0.85 or below, according to the World Health Organization."),
+      ("Is waist-to-hip ratio better than BMI?", "It captures something BMI misses: where fat is stored. Several large studies found it predicts heart disease risk better than BMI alone."),
+      ("How can I lower my waist-to-hip ratio?", "Losing body fat through diet and regular exercise reduces abdominal fat. You cannot target fat loss to one spot, but abdominal fat often responds well to overall fat loss."),
+    ],
+    "related": ["body-fat-calculator", "bmi-calculator", "ideal-weight-calculator"],
+  },
+  {
+    "slug": "lean-body-mass-calculator", "key": "lbm", "units": True, "cat": "body",
+    "nav": "Lean Body Mass Calculator",
+    "title": "Lean Body Mass Calculator (Boer, James and Hume Formulas)",
+    "h1": "Lean Body Mass Calculator",
+    "desc": "Estimate your lean body mass (everything except fat) from your height and weight using the Boer, James and Hume formulas, or from your body fat percentage.",
+    "card": "Estimate how much of your weight is muscle, bone and organs.",
+    "lead": "Estimate your lean body mass: the weight of everything in your body except fat.",
+    "form": sex_field() + height_field() + weight_field()
+            + '<div class="field"><label for="bf">Body fat <span class="hint">(optional)</span></label><div class="suffix"><input id="bf" type="number" min="3" max="60" step="0.1" inputmode="decimal" placeholder="20"><em>%</em></div>'
+              '<div class="hint">If you know it, this gives the most accurate result. Estimate it with our <a href="body-fat-calculator.html">body fat calculator</a>.</div></div>' + GO,
+    "content": """
+<h2>What is lean body mass?</h2>
+<p>Lean body mass (LBM) is your total weight minus your fat. It includes muscle, bone, organs, skin and water. Knowing it helps you set protein targets, track whether you are losing fat or muscle, and calculate some medication doses.</p>
+<h2>The formulas</h2>
+<p>When you do not know your body fat, LBM is estimated from height (cm) and weight (kg):</p>
+<ul><li><strong>Boer:</strong> men <code>0.407W + 0.267H − 19.2</code>; women <code>0.252W + 0.473H − 48.3</code></li><li><strong>James:</strong> men <code>1.1W − 128(W/H)²</code>; women <code>1.07W − 148(W/H)²</code></li><li><strong>Hume:</strong> men <code>0.3281W + 0.33929H − 29.5336</code>; women <code>0.29569W + 0.41813H − 43.2933</code></li></ul>
+<p>The Boer formula is generally considered the most accurate of the three. The James formula becomes unreliable at high body weights.</p>
+<p>If you enter your body fat percentage, the calculator uses the simple and more personal method: <code>LBM = weight × (1 − body fat %)</code>.</p>
+<h2>Using your lean body mass</h2>
+<p>Some coaches set protein targets from lean mass (about 2.2 to 2.6 g per kg of LBM) rather than total weight, which avoids overestimating protein needs for people with more body fat. See the <a href="protein-calculator.html">protein calculator</a> for more.</p>
+""",
+    "faq": [
+      ("Is lean body mass the same as muscle mass?", "No. Lean body mass includes muscle plus bone, organs, skin and water. Muscle is typically around half of it."),
+      ("What is a normal lean body mass percentage?", "Lean mass is commonly about 75 to 90% of body weight for men and 65 to 80% for women, depending on body fat."),
+      ("How can I increase lean body mass?", "Regular strength training with enough protein and calories is the most effective way to add muscle and lean mass."),
+    ],
+    "related": ["ffmi-calculator", "body-fat-calculator", "protein-calculator"],
+  },
+  {
+    "slug": "ffmi-calculator", "key": "ffmi", "units": True, "cat": "body",
+    "nav": "FFMI Calculator",
+    "title": "FFMI Calculator: Fat-Free Mass Index for Muscularity",
+    "h1": "FFMI Calculator",
+    "desc": "Calculate your fat-free mass index (FFMI), a measure of muscularity that adjusts for height, with a height-normalized score and a rating chart for men and women.",
+    "card": "Measure your muscularity with the fat-free mass index.",
+    "lead": "Find your fat-free mass index (FFMI): a measure of how much muscle you carry for your height.",
+    "form": sex_field() + height_field() + weight_field()
+            + '<div class="field"><label for="bf">Body fat</label><div class="suffix"><input id="bf" type="number" min="3" max="60" step="0.1" inputmode="decimal" placeholder="15"><em>%</em></div>'
+              '<div class="hint">Don\'t know it? Estimate it with our <a href="body-fat-calculator.html">body fat calculator</a>.</div></div>' + GO,
+    "content": """
+<h2>What is FFMI?</h2>
+<p>Fat-free mass index (FFMI) is like BMI, but it only counts the non-fat part of your weight. That makes it a much better measure of muscularity: two people with the same BMI can have very different FFMIs if one is muscular and the other carries more fat.</p>
+<h2>How FFMI is calculated</h2>
+<ul><li><code>Fat-free mass = weight × (1 − body fat %)</code></li><li><code>FFMI = fat-free mass (kg) ÷ height (m)²</code></li><li><code>Adjusted FFMI = FFMI + 6.1 × (1.8 − height in m)</code></li></ul>
+<p>The adjusted score normalizes everyone to a height of 1.8 m (5 ft 11 in), so you can compare across heights.</p>
+<h2>FFMI ratings</h2>
+<ul><li><strong>Men:</strong> below 18 below average, 18 to 20 average, 20 to 22 above average, 22 to 23 excellent, 23 to 26 superior, above 26 rare without drugs.</li><li><strong>Women:</strong> below 14 below average, 14 to 16 average, 16 to 17 above average, 17 to 18 excellent, 18 to 21 superior, above 21 exceptional.</li></ul>
+<p>A well-known 1995 study of male athletes found that an adjusted FFMI of about 25 was the upper limit for most drug-free men. Accurate results depend on an accurate body fat percentage.</p>
+""",
+    "faq": [
+      ("What is a good FFMI?", "For men, an adjusted FFMI of 20 to 22 is above average and 22 or higher is excellent. For women, 16 to 17 is above average."),
+      ("Is an FFMI of 25 the natural limit?", "Research suggests about 25 is near the upper limit for most drug-free men, but some genetically gifted people exceed it."),
+      ("Why do I need my body fat percentage?", "FFMI only counts fat-free mass, so it needs body fat to separate fat from everything else. Small errors in body fat change the result."),
+    ],
+    "related": ["lean-body-mass-calculator", "body-fat-calculator", "one-rep-max-calculator"],
+  },
+  {
+    "slug": "steps-to-miles-calculator", "key": "steps", "units": True, "cat": "training",
+    "nav": "Steps to Miles Calculator",
+    "title": "Steps to Miles Calculator: Convert Steps to Miles and Kilometers",
+    "h1": "Steps to Miles Calculator",
+    "desc": "Convert your daily step count to miles or kilometers based on your height or stride length. See how far 5,000, 10,000 and 15,000 steps are.",
+    "card": "Convert your step count into miles or kilometers.",
+    "lead": "Convert your step count into distance, based on your height or your measured stride length.",
+    "form": '<div class="field"><label for="steps">Steps</label><input id="steps" type="number" min="1" inputmode="numeric" placeholder="10000"></div>'
+            + sex_field() + height_field()
+            + length_field("stride", "Stride length (optional)", "Walk 10 steps, measure the distance and divide by 10. Leave blank to estimate it from your height.")
+            + GO,
+    "content": """
+<h2>How many steps are in a mile?</h2>
+<p>For most adults, a mile is roughly <strong>2,000 to 2,500 walking steps</strong>, and a kilometer is about 1,250 to 1,550. Taller people take longer strides and need fewer steps. Running strides are longer, so running a mile takes fewer steps than walking it.</p>
+<h2>How the calculator works</h2>
+<p>Distance is your number of steps times your stride (step) length. If you do not enter a stride length, we estimate it from your height: about 41.5% of height for men and 41.3% for women. For the best accuracy, measure your own stride: walk 10 normal steps, measure the distance, and divide by 10.</p>
+<h2>Is 10,000 steps a day the right goal?</h2>
+<p>The 10,000-step target began as a marketing slogan, but research supports the idea behind it. Large studies have found health benefits rising steadily up to around 7,000 to 10,000 steps a day for most adults. If you are starting from a low number, adding 1,000 to 2,000 steps a day is a great first goal.</p>
+<p>Want to know how much energy your walks use? Try the <a href="calories-burned-calculator.html">calories burned calculator</a>.</p>
+""",
+    "faq": [
+      ("How many miles is 10,000 steps?", "For an average adult, 10,000 steps is about 4 to 5 miles (6.5 to 8 km), depending on height and stride length."),
+      ("How many steps do I need to walk a mile?", "Most people take between 2,000 and 2,500 steps per mile when walking."),
+      ("Are running steps the same as walking steps?", "No. Running strides are longer, so you cover more distance per step. Measure your running stride separately for running distances."),
+    ],
+    "related": ["calories-burned-calculator", "running-pace-calculator", "heart-rate-zone-calculator"],
+  },
 ]
+CATEGORIES = [
+    ("body", "Body &amp; weight"),
+    ("nutrition", "Nutrition"),
+    ("training", "Training &amp; cardio"),
+]
+DEFAULT_CAT = {"bmi": "body", "bodyfat": "body", "calories": "nutrition", "macros": "nutrition",
+               "water": "nutrition", "pace": "training", "onerepmax": "training"}
+for _c in CALCS:
+    _c.setdefault("cat", DEFAULT_CAT.get(_c["key"], "body"))
 BY_SLUG = {c["slug"]: c for c in CALCS}
 
 # ---------------------------------------------------------------- templates
@@ -340,7 +588,7 @@ def page(path, title, desc, body, schema=None, page_class=""):
 {head_extras()}{ld}</head>
 <body class="{page_class}">
 <header class="site"><div class="wrap">
-<a class="logo" href="index.html">Body<span>Math</span></a>
+<a class="logo" href="index.html">{escape(C["logo"][0])}<span>{escape(C["logo"][1])}</span></a>
 <nav class="top">{nav}<a href="index.html#all">All tools</a></nav>
 </div></header>
 <main><div class="wrap">
@@ -402,12 +650,15 @@ def calc_page(c):
     return page(f'{c["slug"]}.html', f'{c["title"]} | {C["site_name"]}', c["desc"], body, schema)
 
 def home_page():
-    cards = "".join(f'<a class="tool card" href="{c["slug"]}.html"><h3>{c["nav"]}</h3><p>{c["card"]}</p></a>' for c in CALCS)
+    def cards(cat):
+        return "".join(f'<a class="tool card" href="{c["slug"]}.html"><h3>{c["nav"]}</h3><p>{c["card"]}</p></a>'
+                       for c in CALCS if c["cat"] == cat)
+    groups = "".join(f'<h2>{name}</h2><div class="grid">{cards(cat)}</div>' for cat, name in CATEGORIES)
     body = f"""
 <section class="hero"><h1>Free fitness &amp; health calculators</h1>
-<p class="lead">Fast, accurate and private. Every calculation runs in your browser, with no sign-up and no data sent anywhere.</p></section>
+<p class="lead">{len(CALCS)} fast, accurate and private tools. Every calculation runs in your browser, with no sign-up and no data sent anywhere.</p></section>
 {ad(C["adsense_slot_top"])}
-<div class="grid" id="all">{cards}</div>
+<div id="all">{groups}</div>
 <article class="content">
 <h2>Why use {escape(C['site_name'])}?</h2>
 <p>Each tool uses established, published formulas, such as Mifflin-St Jeor for calories, the US Navy method for body fat and Riegel for race predictions. Every page explains how its numbers are worked out, so you can see exactly where they come from. All tools work in metric and US units, on phone or desktop.</p>
@@ -415,7 +666,7 @@ def home_page():
 </article>
 """
     schema = [{"@context": "https://schema.org", "@type": "WebSite", "name": C["site_name"], "url": f'{C["base_url"]}/'}]
-    return page("index.html", f'{C["site_name"]}: {C["tagline"]}', "Free fitness and health calculators: BMI, calories (TDEE), macros, body fat, running pace, one rep max and water intake. Metric and US units.", body, schema)
+    return page("index.html", f'{C["site_name"]}: {C["tagline"]}', "Free fitness and health calculators: BMI, calories (TDEE), macros, protein, body fat, ideal weight, heart rate zones, running pace, one rep max and more. Metric and US units.", body, schema)
 
 def simple_page(slug, title, html):
     return page(f"{slug}.html", f"{title} | {C['site_name']}", f"{title} for {C['site_name']}.", f'<article class="content"><h1>{title}</h1>{html}</article>')

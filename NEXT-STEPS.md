@@ -1,9 +1,10 @@
 # BodyMath: where we are and what's next
 
-_Last updated: December 15, 2026_
+_Last updated: December 17, 2026_
 
 ## Done so far
-- [x] Site built: 7 calculators (BMI, calories/TDEE, macros, body fat, running pace, one-rep max, water intake), plus about, privacy, terms and contact pages
+- [x] Site built: 15 calculators in 3 groups (body & weight, nutrition, training & cardio), plus about, privacy, terms and contact pages
+- [x] Added 8 calculators (Dec 17): protein, calories burned, ideal weight, heart rate zones, waist-to-hip ratio, lean body mass, FFMI, steps to miles
 - [x] Name chosen: **BodyMath**
 - [x] GitHub account (`kdshirk7797`) and free organization (**BodyMath**) created
 - [x] Site live at **https://bodymath.github.io**, hosted free on GitHub Pages
@@ -13,11 +14,11 @@ _Last updated: December 15, 2026_
 
 | # | Step | Who | Notes |
 |---|------|-----|-------|
-| 1 | Buy a domain (about $10/year) | You | Check bodymath.com first; fallbacks: bodymath.co, getbodymath.com, bodymathtools.com. Porkbun or Cloudflare. |
+| 1 | **Choose a new name**, then buy its domain (about $10/year) | You | bodymath.com is taken and getbodymath.com is an existing site with the same kind of calculators, so the BodyMath name should change. Renaming = edit `site_name` and `logo` in `build.py`. |
 | 2 | Connect the domain to the site | Claude | Update `base_url` in `build.py`, add a CNAME file, and set the domain's DNS records |
 | 3 | Set a real contact email | You decide, Claude sets it | `contact_email` in `build.py` is still `hello@example.com` |
 | 4 | Add the site to Google Search Console and submit `sitemap.xml` | You, with Claude's help | Free; this is how Google finds the site |
-| 5 | Add 8 to 10 more calculators | Claude | Ideas: protein intake, calories burned, ideal weight, heart rate zones, waist-to-hip ratio, lean body mass, FFMI, steps to miles, VO2 max, pregnancy weight gain |
+| 5 | ~~Add 8 to 10 more calculators~~ Done (8 added) | Claude | |
 | 6 | Apply for Google AdSense (after the domain is live) | You | Needs your name, address, and bank and tax details. Pays out once you reach $100. |
 | 7 | Paste the AdSense ID into `CONFIG["adsense_client"]` | Claude | This also creates `ads.txt` automatically |
 | 8 | Join Amazon Associates once there are visitors | You | You must make 3 sales within 180 days or the account is closed, so don't join too early |
