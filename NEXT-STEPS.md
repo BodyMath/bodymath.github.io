@@ -1,4 +1,4 @@
-# BodyMath: where we are and what's next
+# LiftMath: where we are and what's next
 
 _Last updated: December 17, 2026_
 
@@ -6,7 +6,7 @@ _Last updated: December 17, 2026_
 - [x] Site built: 20 calculators in 4 groups (strength training, body composition, nutrition, cardio & activity), plus about, privacy, terms and contact pages
 - [x] **Focused on lifters** (Dec 17): strength tools first on the homepage and in the menu; added plate, warm-up, strength standards, DOTS/Wilks/IPF GL and RPE calculators
 - [x] Added 8 calculators (Dec 17): protein, calories burned, ideal weight, heart rate zones, waist-to-hip ratio, lean body mass, FFMI, steps to miles
-- [x] Name chosen: **BodyMath**
+- [x] Name chosen: **LiftMath** (Dec 17; replaced BodyMath, which was already taken). The GitHub organization is still called BodyMath; visitors won't see that once the site has its own domain.
 - [x] GitHub account (`kdshirk7797`) and free organization (**BodyMath**) created
 - [x] Site live at **https://bodymath.github.io**, hosted free on GitHub Pages
 - [x] Automatic publishing: any change pushed to `main` goes live in 1 to 2 minutes (`.github/workflows/deploy.yml`)
@@ -15,7 +15,7 @@ _Last updated: December 17, 2026_
 
 | # | Step | Who | Notes |
 |---|------|-----|-------|
-| 1 | **Choose a new lifting-focused name**, then buy its domain (about $10/year) | You | bodymath.com is taken and getbodymath.com is an existing site with the same kind of calculators, so the BodyMath name should change. Check the .com is free and that no other fitness site or app already uses the name. Renaming = edit `site_name` and `logo` in `build.py`. |
+| 1 | Buy the domain for LiftMath (about $10/year) | You | First check liftmath.com is free and that no other fitness site or app uses the name. Fallbacks: getliftmath.com, liftmath.co, liftmathtools.com. |
 | 2 | Connect the domain to the site | Claude | Update `base_url` in `build.py`, add a CNAME file, and set the domain's DNS records |
 | 3 | Set a real contact email | You decide, Claude sets it | `contact_email` in `build.py` is still `hello@example.com` |
 | 4 | Add the site to Google Search Console and submit `sitemap.xml` | You, with Claude's help | Free; this is how Google finds the site |
